@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pagoconpix.com.ar/sitemap-index.xml
