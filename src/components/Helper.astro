@@ -1,0 +1,190 @@
+---
+import type { WalletMeta } from '../lib/wallets';
+
+interface Props {
+  meta: WalletMeta;
+}
+const { meta } = Astro.props;
+// Extra cost of PIX from pesos (usdCard) and of the card paid in pesos (pesosPix).
+const usdCard = '6–10%';
+const pesosPix = '15–18%';
+const month = new Date(`${meta.last_verified}T00:00:00Z`).toLocaleDateString('es-AR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const questions = [
+  {
+    id: 'q1',
+    title: '¿Con qué plata contás?',
+    options: [
+      ['usd', 'Tengo dólares propios'],
+      ['pesos', 'Solo tengo pesos'],
+      ['simple', 'No quiero complicarme'],
+    ],
+  },
+  {
+    id: 'q2',
+    title: '¿El local te hace descuento por pagar con PIX?',
+    options: [
+      ['desc', 'Sí, 5% o más'],
+      ['nodesc', 'No (o menos del 5%)'],
+    ],
+    help: 'Si no sabés, preguntá antes de pagar.',
+  },
+  {
+    id: 'q3',
+    title: '¿Qué tipo de gasto es?',
+    options: [
+      ['chico', 'Gasto chico del día (hasta ~R$ 300)'],
+      ['grande', 'Gasto grande (hotel, compras, excursiones)'],
+    ],
+  },
+];
+
+const counter = { href: '/en-la-caja', label: 'Mirá cómo pagar en la caja' };
+const verdicts = [
+  {
+    rec: 'usd',
+    title: 'Tarjeta de crédito, pagando el resumen en dólares.',
+    fig: usdCard,
+    figLabel: 'más barata que PIX en pesos',
+    stopDebit: true,
+    note: '¿Usás débito en dólares? Asegurate de tener saldo o puede cobrar en pesos con el 30% extra.',
+    cta: { href: '/antes-de-viajar', label: 'Mirá el checklist antes de viajar' },
+  },
+  {
+    rec: 'pix',
+    title: 'PIX, desde dólares o pesos.',
+    fig: '5%+',
+    figLabel: 'el descuento compensa la brecha',
+    body: 'Con 5% o más de descuento en el comercio, PIX le gana a la tarjeta aunque tengas dólares.',
+    note: 'Revisá tu límite diario en la app antes de confirmar.',
+    bigOnly: true,
+    cta: counter,
+  },
+  {
+    rec: 'pix',
+    title: 'PIX desde tu billetera en pesos.',
+    fig: pesosPix,
+    figLabel: 'más barato que tarjeta en pesos',
+    body: 'Evitás el 30% de impuestos adelantados que se suma cuando pagás el resumen de la tarjeta en pesos.',
+    note: 'Antes de confirmar, mirá el monto en reales y el nombre del comercio.',
+    cta: counter,
+  },
+  {
+    rec: 'pix',
+    title: 'PIX en pesos, chequeando tu límite antes.',
+    fig: pesosPix,
+    figLabel: 'más barato que tarjeta en pesos',
+    body: 'Algunas cuentas nuevas arrancan en unos USD 100 por día. Tené una segunda billetera lista o pedí ampliar el tope antes de viajar.',
+    cta: counter,
+  },
+  {
+    rec: 'pix',
+    title: 'PIX. Es lo más simple.',
+    fig: 'QR',
+    figLabel: 'escaneás y listo',
+    body: 'Pagás en el momento y te olvidás del resumen de la tarjeta.',
+    note: 'Revisá tu límite diario en la app antes de pagar.',
+    bigOnly: true,
+    cta: counter,
+  },
+];
+
+const bars = [
+  { k: 'usd', name: 'Tarjeta en dólares (pagando con tus dólares)' },
+  { k: 'pix', name: 'PIX desde pesos', extra: `+${usdCard}` },
+  { k: 'tarj', name: 'Tarjeta en pesos (+30% de impuestos)', extra: '+25–30%' },
+];
+---
+
+<div class="console" id="helper" data-state="ask" role="region" aria-labelledby="helper-title">
+  <div class="c-q">
+    <div class="q-head">
+      <h2 id="helper-title">Elegí tu caso</h2>
+      <p class="stepper">
+        <span data-counter>Paso 1 de 3</span>
+        <span class="segs" aria-hidden="true"><i data-seg class="now"></i><i data-seg></i><i data-seg></i></span>
+      </p>
+    </div>
+
+    {questions.map(({ id, title, options, help }, i) => (
+      <div class="step" data-q={id} hidden={i > 0}>
+        <h3 tabindex="-1">{title}</h3>
+        <div class="opts">
+          {options.map(([value, label]) => (
+            <button type="button" class="opt" data-v={value} aria-pressed="false">
+              <span>{label}</span><span class="tick" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+        {help && <p class="help">{help}</p>}
+      </div>
+    ))}
+
+    <div class="summary" data-summary hidden>
+      <h3>Tus respuestas</h3>
+      <ol>
+        {questions.flatMap(({ id, options }) =>
+          options.map(([value, label]) => (
+            <li data-answer={`${id}:${value}`} hidden>
+              <span class="tk" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="14" height="14"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </span>
+              <span>{label}</span>
+            </li>
+          )),
+        )}
+      </ol>
+    </div>
+
+    <div class="ctrls" data-ctrls hidden>
+      <button type="button" class="btn-back" data-back>Volver</button>
+      <button type="button" class="btn-reset" data-reset>Empezar de nuevo</button>
+    </div>
+    <noscript><p>Sin JavaScript el ayudante no funciona. Mirá el <a href="#resumen">Resumen rápido</a> más abajo.</p></noscript>
+  </div>
+
+  <div class="c-v verdict" data-verdict aria-live="polite">
+    <div data-wait>
+      <p class="v-wait-p">Elegí tu situación a la izquierda para ver qué te conviene.</p>
+    </div>
+    {verdicts.map((v, i) => (
+      <div data-outcome={i + 1} data-rec={v.rec} hidden>
+        <h3 class="v-title" tabindex="-1">{v.title}</h3>
+        <p class="v-fig"><span class="v-num">{v.fig}</span><span class="v-lab">{v.figLabel}</span></p>
+        <p class="v-body">
+          {v.stopDebit ? (
+            <Fragment>Pedí el <em>stop debit</em> para que el banco no te cobre solo en pesos, y pagá el resumen en dólares antes del vencimiento.</Fragment>
+          ) : v.body}
+        </p>
+        {v.note && <p class="v-note" data-big={v.bigOnly}>{v.note}</p>}
+        <p class="v-foot"><a href={v.cta.href}>{v.cta.label}</a></p>
+      </div>
+    ))}
+  </div>
+
+  <div class="c-c compare" data-compare>
+    <h3>Cuánto pagás de más</h3>
+    <ul class="cmp">
+      {bars.map(({ k, name, extra }) => (
+        <li data-k={k}>
+          <div class="cmp-top">
+            <span class="cmp-name">{name}</span>
+            <span class="cmp-x">{extra ? <Fragment><span class="mono">{extra}</span> más</Fragment> : 'Sin costo extra'}</span>
+          </div>
+          <div class="cmp-bar" aria-hidden="true"><span></span></div>
+          <span class="cmp-tag">
+            <span class="tk" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            Te conviene
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="cmp-note">Rangos aproximados de {month} frente a la tarjeta en dólares. No incluyen descuentos del comercio.</p>
+  </div>
+</div>

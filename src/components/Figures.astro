@@ -1,0 +1,10 @@
+---
+import { splitFigures } from '../lib/format';
+
+interface Props {
+  text: string;
+}
+const parts = splitFigures(Astro.props.text);
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="mono">{part}</span> : part))}
