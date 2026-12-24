@@ -42,8 +42,7 @@ function render(moveFocus: boolean) {
   const rec = result ? one(`[data-outcome="${result}"]`).dataset.rec : undefined;
   compare.toggleAttribute('data-rec', Boolean(rec));
   for (const bar of all('[data-k]')) bar.classList.toggle('is-rec', bar.dataset.k === rec);
-  // Outcome 2 is the only one where the chart alone would contradict the verdict.
-  for (const note of all('[data-cnote]')) note.hidden = (note.dataset.cnote === 'discount') !== (result === 2);
+  for (const note of all('[data-big]')) note.hidden = state.answers.q3 !== 'grande';
 
   if (!moveFocus) return;
   if (result) {

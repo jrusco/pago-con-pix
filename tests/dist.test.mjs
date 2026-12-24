@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://pagoconpix.com.ar';
 const DISCLAIMER =
-  'Pago con PIX es una guía independiente para turistas argentinos. No somos un banco ni asesores financieros o legales. No tenemos relación con Pix ni con el Banco Central de Brasil. Pix es una marca del Banco Central de Brasil. Los precios del real y las reglas de cada billetera cambian sin aviso: antes de pagar, confirmá los datos en tu app.';
+  'Pago con PIX es una guía independiente para turistas argentinos. No somos un banco ni asesores financieros o legales, y no tenemos relación con Pix, marca del Banco Central de Brasil. Las cotizaciones y reglas cambian sin aviso. Confirmá siempre en tu app antes de pagar.';
 
 const read = (path) => readFileSync(join(dist, path), 'utf8');
 const files = existsSync(dist) ? readdirSync(dist, { recursive: true }) : [];
