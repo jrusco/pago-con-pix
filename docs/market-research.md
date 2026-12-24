@@ -23,7 +23,7 @@
 10. [Tamaño de mercado y monetización](#10-tamaño-de-mercado-y-monetización)
 11. [Riesgos](#11-riesgos)
 12. [Ventaja defendible, factibilidad y preguntas abiertas](#12-ventaja-defendible-factibilidad-y-preguntas-abiertas)
-13. [Fuentes](#13-fuentes)
+13. [Registro de fuentes para actualización automática](#13-registro-de-fuentes-para-actualización-automática)
 - [Apéndice A: cambios respecto de febrero de 2026](#apéndice-a-cambios-respecto-de-febrero-de-2026)
 - [Apéndice B: datos históricos](#apéndice-b-datos-históricos)
 - [Apéndice C: casos fuera del foco de esta investigación](#apéndice-c-casos-fuera-del-foco-de-esta-investigación)
@@ -37,10 +37,10 @@
 Cinco hallazgos principales:
 
 1. **Pix en pesos no es la opción más barata.** Cuesta 6-10% más que una tarjeta pagada con dólares comprados al oficial. El 6/1/2026, la mejor billetera costaba 2,5% más. Cuesta 15-18% menos que una tarjeta pagada en pesos. Ver [2.2](#22-costo-de-una-compra-de-r1000).
-2. **Importan los fondos y también la billetera.** Entre billeteras en pesos, la diferencia es de 3,6%. Entre billeteras en dólares, es de 7,7%. Pasar del mejor Pix en pesos a ARQ en dólares ahorra 5,3%. Evitar la tarjeta pagada en pesos ahorra 15-18%.
+2. **Importan los fondos y también la billetera.** Entre billeteras en pesos, la diferencia es de 3,6%. Entre billeteras en dólares, es de 7,7%. Pasar del mejor Pix en pesos a ARQ en dólares ahorra 5,3%. Frente a la tarjeta pagada en pesos, Pix en pesos ahorra 15-18%. Pagar la tarjeta con dólares comprados al oficial ahorra 23%.
 3. **El "cuadrante vacío" no existe.** ComparaPix.ar ya reúne tasas en vivo, historial, guías y una guía de estafas. Hay al menos otros cinco comparadores activos. Ver [7](#7-competencia).
-4. **El mercado es grande, pero cíclico.** Las llegadas de argentinos a Brasil subieron 72% en 2025. Cayeron 15,3% entre enero y noviembre de 2026. Ver [8](#8-demanda-y-estacionalidad).
-5. **El ingreso esperado es bajo.** El caso base del año 1 es de unos USD 22.000, con un rango de USD 1.400 a 182.000. Supone afiliados de billeteras. Ver [10](#10-tamaño-de-mercado-y-monetización).
+4. **El mercado es grande, pero cíclico.** Las llegadas de argentinos a Brasil subieron 73% en 2025. Cayeron 15,3% entre enero y noviembre de 2026. Ver [8](#8-demanda-y-estacionalidad).
+5. **El ingreso esperado es bajo.** El caso base del año 1 es de unos USD 22.000, con un rango de USD 1.400 a 182.000. Supone contratos de afiliados con billeteras. Sin ellos, la cifra queda sin respaldo; ver [10.3](#103-programas-de-referidos-publicados). Ver [10](#10-tamaño-de-mercado-y-monetización).
 
 **Tres errores de la versión anterior podían dañar a usuarios.** Están corregidos en la sección 6:
 
@@ -63,9 +63,9 @@ La mayoría de los datos lleva una etiqueta de evidencia. Un dato sin etiqueta n
 | **[E]** | Estimación propia: se muestran fórmula y supuestos |
 | **[S]** | Sin verificar: solo visto en terceros o en resúmenes de búsqueda |
 
-Vigencia sugerida de cada tipo de dato:
+Esta tabla da la antigüedad máxima sugerida para citar un dato. La [sección 13](#13-registro-de-fuentes-para-actualización-automática) sugiere aparte la frecuencia de consulta automática.
 
-| Tipo | Revisar cada |
+| Tipo | Antigüedad máxima |
 |---|---|
 | Tasas y cotizaciones | 1 día |
 | Límites, comisiones y estado de billeteras | 30 días |
@@ -92,6 +92,14 @@ Vigencia sugerida de cada tipo de dato:
 - **Riel:** camino técnico y cambiario por el que el dinero llega de Argentina a Brasil.
 - **Bid y ask:** los dos precios de una cotización. Aquí, "bid" son los reales que recibe el usuario por dólar.
 - **COELSA:** cámara que procesa pagos electrónicos entre entidades argentinas.
+- **MODO:** billetera compartida por bancos argentinos.
+- **INPI:** oficina de marcas y patentes. Argentina y Brasil usan la misma sigla para oficinas distintas.
+- **RG:** resolución general, una norma de ARCA o de la CNV.
+- **IVA:** impuesto al valor agregado.
+- **TIPS:** sistema europeo de pagos instantáneos, del Banco Central Europeo.
+- **BYMA:** Bolsas y Mercados Argentinos, la bolsa de valores.
+- **API:** interfaz que permite a un programa consultar datos.
+- **ODbL:** licencia abierta para bases de datos.
 - **TAM, SAM y SOM:** mercado total, mercado alcanzable e ingreso esperable del primer año.
 
 ---
@@ -134,7 +142,7 @@ Datos del 23 y 24 de diciembre de 2026. Fórmula para las opciones en dólares: 
 
 **Límites del cálculo [E]:**
 
-- PTAX aproxima el tipo de cambio de Visa y Mastercard. La [calculadora de Visa](https://www.visa.com/en-us/personal/travel/exchange-rate-calculator) dio 0,3-0,4% más que PTAX en 4 días hábiles de diciembre. [V] Mastercard no se pudo consultar. Un margen de 1% suma unos ARS 2.900.
+- PTAX aproxima el tipo de cambio de Visa y Mastercard. La [calculadora de Visa](https://www.visa.com/en-us/personal/travel/exchange-rate-calculator) dio 0,3-0,4% menos reales por dólar que PTAX en 4 días hábiles de diciembre. [V] Eso encarece la tarjeta. Mastercard no se pudo consultar. Un margen de 1% suma unos ARS 2.900.
 - **Las opciones a menos de 1% de la referencia están empatadas.** La evidencia no permite declarar un ganador entre ellas.
 - El único precio observado de tarjeta en dólares es "Real Cocos", a unos ARS 295 por real. Es 0,8-1,1% más que la estimación.
 - Las filas en dólares suponen que el usuario ya compró dólares al oficial. También suponen que la billetera los acepta.
@@ -144,7 +152,7 @@ Datos del 23 y 24 de diciembre de 2026. Fórmula para las opciones en dólares: 
 - La tabla compara costos, no aceptación. No se buscó qué comercios aceptan tarjetas extranjeras.
 - La tabla excluye comisiones fijas y promociones.
 - Banco Nación cobra USD 12 + IVA (USD 14,52) por transacción monetaria en el exterior con tarjeta de débito. No aclara si alcanza a compras. [V] ([Tarifario, noviembre de 2026](https://www.bna.com.ar/Downloads/ComisionesYCargosConsumo.pdf))
-- Si alcanzara a compras, ese débito ganaría al mejor Pix en pesos solo en pagos mayores a unos USD 238. [E] La fila de la tabla usa tarjeta de crédito.
+- Si alcanzara a compras, ese débito ganaría al mejor Pix en pesos solo desde unos USD 238. [E] La fila de la tabla usa tarjeta de crédito.
 - La tarjeta de crédito exige pedir "stop debit" y pagar en dólares antes del vencimiento. [V]
 - Una tarjeta de débito sin dólares suficientes puede ser rechazada o cobrarse en pesos con el 30%.
 - La prensa llega a un orden similar: [Infobae, 4/12/2026](https://www.infobae.com/economia/2026/12/04/ya-no-conviene-usar-pix-en-en-brasil-como-la-brecha-impacta-en-el-metodo-de-pago-preferido-para-las-vacaciones/) y [Bloomberg Línea, 16/12/2026](https://www.bloomberglinea.com/latinoamerica/argentina/vacaciones-en-brasil-desde-argentina-cuanto-mas-caro-sale-pagar-con-pix-que-con-tarjeta-y-como-evitar-el-30/). Son cálculos teóricos, no mediciones.
@@ -153,8 +161,8 @@ Datos del 23 y 24 de diciembre de 2026. Fórmula para las opciones en dólares: 
 
 1. **La brecha entre el CCL y el oficial.** Las billeteras en pesos cotizan cerca del CCL. La tarjeta en dólares cotiza cerca del oficial. La brecha era de 5,8% el 23/12/2026. Si baja a cerca de 1%, Pix en pesos vuelve a competir. [E, con datos de un día]
 2. **El descuento del comercio por pagar con Pix.** Si supera 5,7%, el mejor Pix en pesos gana a la tarjeta en dólares. [E]
-3. **Las comisiones fijas.** Pesan más en pagos chicos. Takenos informa un pago típico de USD 7,90 a 9,50. [I] ([Ámbito, 16/12/2026](https://www.ambito.com/negocios/vacaciones-brasil-cuanto-gastan-dia-los-argentinos-y-que-crece-el-uso-pix-n6356769)) El canal COELSA informa tickets de USD 29,70 y 42. La tabla usa una compra de unos USD 177. **Dato faltante:** no se relevó la comisión fija de cada proveedor. El orden puede cambiar en pagos chicos.
-4. **La recuperación del 30%.** Quien la recupera completa paga con tarjeta en pesos casi lo mismo que en dólares, pero espera meses o más de un año. Ver [5.2](#52-argentina-impuestos).
+3. **Las comisiones fijas.** Pesan más en pagos chicos. Takenos informa un pago típico de USD 7,90 a 9,50. [I] ([Ámbito, 16/12/2026](https://www.ambito.com/negocios/vacaciones-brasil-cuanto-gastan-dia-los-argentinos-y-que-crece-el-uso-pix-n6356769)) El canal COELSA informa tickets de USD 29,70 y 42. La tabla usa una compra de unos USD 177. Al menos diez proveedores informan que no cobran comisión aparte. [V] Son Cocos, Prex, Brubank, Ripio, Belo, Fiwind, Galicia, Peanut, Cuenta DNI y Banco Santa Fe. ARQ incluye 0,3% en la tasa. Lemon y Satoshi Tango prevén comisiones que se muestran en la app. Ver [13.3](#133-reglas-de-los-proveedores). **Dato faltante:** la comisión de los demás proveedores. El orden puede cambiar en pagos chicos.
+4. **La recuperación del 30%.** Quien la recupera completa paga con tarjeta en pesos casi lo mismo que en dólares. La espera es de meses o más de un año. Ver [5.2](#52-argentina-impuestos).
 
 **Sobre los descuentos por Pix.** La versión anterior citaba 5-15% sin fuente. Los datos disponibles son solo de tiendas online:
 
@@ -173,9 +181,12 @@ Existen cuatro recorridos. La versión anterior mostraba uno solo.
 4. Pesos en el banco → compra automática de dólares → reales → Pix
 ```
 
-- El recorrido 4 figura para Credicoop y Galicia según terceros. [S]
-- No hay prueba pública de que la mayoría de las billeteras use USDT, una criptomoneda atada al dólar.
+- MODO permite pagar desde pesos si el banco lo habilita. Antes se hace una operación de cambio para comprar los dólares. [V] ([MODO, términos, 16/7/2026](https://www.modo.com.ar/terminos-y-condiciones-pix)) No aclara si la compra es automática.
+- Galicia permite elegir pesos o dólares, pero exige una caja de ahorro en dólares. [V] ([Galicia](https://www.galicia.ar/personas/app-galicia/pagos/pix)) No detalla el mecanismo.
+- Credicoop figura con el recorrido 4 solo según terceros. [S]
+- Infobae informó en diciembre de 2025 que las billeteras cripto compran y venden USDT, una criptomoneda atada al dólar. [V] ([Infobae, 24/12/2025](https://www.infobae.com/economia/2025/12/24/pagos-con-pix-en-brasil-los-bancos-pierden-contra-las-fintech-y-se-quedan-fuera-de-un-millonario-negocio-en-el-verano/)) La nota no dice cuántas lo hacen. Es anterior al cambio de reglas de octubre de 2026.
 - Mercado Pago no opera Pix con cripto, según [Infobae, 24/12/2025](https://www.infobae.com/economia/2025/12/24/pagos-con-pix-en-brasil-los-bancos-pierden-contra-las-fintech-y-se-quedan-fuera-de-un-millonario-negocio-en-el-verano/). [V]
+- Fiwind informa que convierte la moneda elegida a USDT, y luego los USDT a reales. [V] ([Fiwind, ayuda, 6/8/2026](https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix)) La página es anterior al cambio de octubre de 2026.
 - El riel que usa cada billetera desde octubre de 2026 es una pregunta abierta. Ver [5.1](#51-brasil).
 
 ---
@@ -193,7 +204,7 @@ Existen cuatro recorridos. La versión anterior mostraba uno solo.
 | Blue (informal) | 1.685 | 1.705 | Sin uso en el cálculo |
 | Tarjeta | n/a | 2.151,5 | Oficial más 30% |
 
-Cierre del 23/12/2026. [V] ([DolarAPI](https://dolarapi.com/v1/dolares))
+Cierre del 23/12/2026. [V] ([DolarAPI](https://dolarapi.com/v1/dolares), que muestra solo el valor actual; [ArgentinaDatos](https://api.argentinadatos.com/v1/cotizaciones/dolares) guarda el historial)
 
 **Quién accede al dólar oficial [V]:**
 
@@ -218,7 +229,7 @@ La versión anterior decía "cerca del MEP". Es incorrecto.
 | [ComparaPix, API](https://comparapix.ar/api.md) | Documentada como pública | Devolvió un registro de relleno, con tasa de 1 y el texto "Usá el sitio oficial". No usarla sin acuerdo escrito. Los precios de este documento salen de la página web. |
 | [BCB PTAX](https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/) | Real por dólar, oficial | Fuente primaria |
 | [BCRA, cotizaciones](https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones) | Cotizaciones oficiales, incluye el real | Fuente primaria |
-| [DolarAPI](https://dolarapi.com/v1/dolares) y [ArgentinaDatos](https://api.argentinadatos.com/v1/cotizaciones/dolares) | Dólares argentinos e historial | Términos de uso sin revisar |
+| [DolarAPI](https://dolarapi.com/v1/dolares) y [ArgentinaDatos](https://api.argentinadatos.com/v1/cotizaciones/dolares) | Dólares argentinos e historial | Permiten copia local y publicación con cita ([uso, 15/10/2026](https://dolarapi.com/docs/uso.html)) |
 
 **Problemas observados en CriptoYa el 24/12/2026 [V]:**
 
@@ -232,9 +243,11 @@ La versión anterior decía "cerca del MEP". Es incorrecto.
 
 - Descartar cotizaciones viejas con el campo `time`.
 - Separar siempre por moneda de fondeo.
+- Usar el valor "ask" para Pix en pesos. El "bid" muestra un costo menor al que paga el usuario.
 - Usar el valor "bid" para Pix en dólares. El "ask" muestra más reales de los que recibe el usuario. Es una inferencia: coincide con ComparaPix en tres proveedores.
 - Bancos y Ualá requieren otra fuente.
-- Dolarito toma sus datos de Pix de ComparaPix. No es una segunda fuente independiente.
+- Dolarito toma sus datos de Pix de ComparaPix. PixCompare y comparapix.com.ar dependen de CriptoYa. No son fuentes independientes.
+- El registro completo de fuentes está en la [sección 13](#13-registro-de-fuentes-para-actualización-automática).
 
 ---
 
@@ -250,22 +263,22 @@ Pesos por real en [ComparaPix](https://comparapix.ar/), 24/12/2026, cerca de las
 |---|---|---|---|
 | [Cocos](https://cocos.capital) | 310,38 | USD 100 por 24 h; USD 1.500 con Google Authenticator, ampliable; compartido con pagos QR en Argentina ([ayuda, 22/10/2026](https://intercom.help/cocoscapital/es/articles/13860838-cual-es-el-limite-diario-para-pagar-con-qr-o-pix)) | Informa 5,85 millones de pagos, USD 174,3 millones y 252.651 usuarios en 2025 [I] ([iProfesional](https://www.iprofesional.com/negocios/471421-la-guerra-por-el-real-billeteras-y-bancos-compiten-por-los-gastos-de-los-argentinos)) |
 | [ARQ](https://www.arqfinance.com/es-AR) (ex DolarApp) | 311,20 | R$5.000 de día y R$1.000 de noche; ampliable a R$10.000 ([ayuda](https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil)) | Cambió de nombre en marzo de 2026 ([La Nación](https://www.lanacion.com.ar/economia/IA/la-empresa-que-acaba-de-levantar-us70-millones-y-apuesta-por-competirle-a-los-bancos-nid03032026/)) |
-| [P2P.me](https://p2p.me/es) | 311,34 | Sin verificación: 300 USDC por orden de venta y hasta 10 órdenes por día. Falta confirmar si rige para pagos con QR. | Protocolo de origen indio, no argentino. Usa la criptomoneda USDC. |
+| [P2P.me](https://p2p.me/es) | 311,34 | Sin verificación: 300 USDC por orden de venta; la página actual no menciona un tope diario de órdenes de venta. Falta confirmar si rige para pagos con QR. ([Límites, 19/11/2026](https://p2p.me/fees-and-limits)) | Protocolo de origen indio, no argentino. Usa la criptomoneda USDC. |
 | Ripio | 311,72 | No hallado | |
-| Global66 | 313,19 | No hallado | ComparaPix indica seguro de viaje gratis |
+| Global66 | 313,19 | Sin monto público; el usuario lo fija en la app ([blog](https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/)) | ComparaPix indica seguro de viaje gratis |
 | [Personal Pay](https://www.personal.com.ar/pay/pix) | 314,06 | No hallado | Billetera de Telecom, no de un banco |
 | Vesseo | 314,36 | No hallado | |
 | Astropay | 314,51 | No hallado | |
 | [Satoshi Tango](https://www.satoshitango.com/global/qr-payments) | 314,57 | No hallado | |
 | [Wayni](https://pix.waynimovil.ar/) | 314,64 | No hallado | Ofrece Pix en hasta 3 cuotas con costo financiero total de 117% ([LM Neuquén, 17/12/2026](https://www.lmneuquen.com/pais/viajar-brasil-este-verano-habilitan-pagos-pix-cuotas-pesos-y-tarjeta-credito-n1265396)) |
-| [Fiwind](https://www.fiwind.io/) | 315,53 | No hallado | |
+| [Fiwind](https://www.fiwind.io/) | 315,53 | Sin monto público; consume el límite mensual de la cuenta ([ayuda](https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix)) | |
 | Mercado Pago | 316,41 | No hallado | Sin comisión separada; el costo está en la tasa |
-| [Caipi](https://caipi.app/) | 317,84 | No hallado | |
+| [Caipi](https://caipi.app/) | 317,84 | Sin monto público; se informa antes de operar ([términos](https://caipi.app/terminos)) | |
 | Belo | 318,81 | No hallado | |
 | [Decrypto](https://www.decrypto.la/) | 318,94 | No hallado | |
 | [Prex](https://www.prexcard.com.ar/pix-brasil) | 319,64 | R$1 mínimo; USD 1.000 por pago; USD 2.000 por día ([ayuda](https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/cuales-son-los-limites-para-pagar-con-pix-desde-pix-brasil)) | También debita dólares |
-| Lemon | 321,68 | R$50.000 por operación ([ayuda, 26/6/2026](https://help.lemon.me/es/articles/10317293-cuales-son-los-limites)); [el blog de Lemon](https://lemon.me/en/blog/pix-brasil) menciona R$100.000 | Comisión en disputa: ComparaPix marca comisiones; [Lemon](https://wiki.lemon.me/es-ar/novedades/como-pagar-pix) dice que están en la tasa |
-| Ualá | Solo en la app | No hallado | Activo desde diciembre de 2025 ([iProUP](https://www.iproup.com/finanzas/63098-uala-habilita-pagos-con-pix-en-brasil-y-permite-pagar-con-pesos-argentinos)) |
+| Lemon | 321,68 | R$50.000 por operación ([ayuda, 26/6/2026](https://help.lemon.me/es/articles/10317293-cuales-son-los-limites)); [el blog de Lemon](https://lemon.me/en/blog/pix-brasil) menciona R$100.000 | Fuentes propias en conflicto: sus [términos](https://legals.lemon.me/terminos-y-condiciones-pagos-con-pix/) prevén una comisión variable, visible antes de confirmar; su [wiki](https://wiki.lemon.me/es-ar/novedades/como-pagar-pix) dice que el costo está en la tasa. ComparaPix marca comisiones |
+| Ualá | Solo en la app | No hallado | La prensa lo da por activo desde diciembre de 2025; las [preguntas de Ualá](https://www.uala.com.ar/preguntas-frecuentes) todavía lo niegan ([iProUP](https://www.iproup.com/finanzas/63098-uala-habilita-pagos-con-pix-en-brasil-y-permite-pagar-con-pesos-argentinos)) |
 
 **Para seguir de cerca:**
 
@@ -297,7 +310,7 @@ Reales por dólar, valor "bid" de CriptoYa, 24/12/2026. PTAX: 5,6568. [V; pérdi
 
 ### 4.3 Bancos
 
-Los bancos ya no quedan fuera. Al menos 9 permiten pagar con Pix.
+Los bancos ya no quedan fuera. Al menos 14 permiten pagar con Pix, contando Brubank y sin contar BUEPP.
 
 | Banco | Estado | Evidencia |
 |---|---|---|
@@ -305,17 +318,18 @@ Los bancos ya no quedan fuera. Al menos 9 permiten pagar con Pix.
 | Banco Santa Fe | Publica términos de Pix vía MODO | [V] Enlace más abajo |
 | Cuenta DNI (Banco Provincia) | Activo desde diciembre de 2026 | [V] ([El Economista, 22/12/2026](https://eleconomista.com.ar/finanzas/cuenta-dni-brasil-como-pagar-qr-cuando-evita-percepcion-30-n100762)) |
 | Santander, Nación | MODO los lista para pagar en Brasil; Nación, solo desde la app MODO | [V] ([MODO](https://www.modo.com.ar/ayuda/preguntas-frecuentes/Con-qu%C3%A9-bancos-puedo-pagar-en-Brasil)) |
-| Hipotecario | Cotizado por ComparaPix; confirmar en la app | [S] |
-| BBVA | Sin evidencia | [S] |
+| Hipotecario | Activo desde su app, con cuenta en dólares | [V] ([Hipotecario, 17/9/2026](https://www.hipotecario.com.ar/modo/)) |
+| San Juan | Publica una página de Pix con MODO | [V] ([Banco San Juan](https://www.bancosanjuan.com/personas/beneficios/modo-pix)) |
+| BBVA | Sin evidencia; MODO no lo lista | [S] |
 
 **Condiciones del Pix bancario [V para un banco]** ([términos de Banco Santa Fe/MODO, 27/10/2026](https://assets.ctfassets.net/e7eu92ue673r/1ax8NQnvMG5d49Br6IFKlH/25efae3388d3fc9a245a8ac7ca0198cd/TyC_PIX_Banco_Santa_Fe_-_CD-TYCO003_-_3_-_20261027.pdf)):
 
 - Debita una caja de ahorro en dólares. Sin saldo en dólares, no hay pago.
-- Solo sirve para compras presenciales en comercios de Brasil.
-- El proveedor de Brasil fija la tasa entre real y dólar.
+- Los términos lo limitan a compras presenciales en comercios. La [página del mismo banco](https://www.bancosantafe.com.ar/personas/beneficios/modo-pix) dice que también permite pagar a personas.
+- El proveedor de Brasil fija la tasa entre real y dólar. En [Patagonia](https://www.bancopatagonia.com.ar/personas/pix-tyc.php), la fija el banco del usuario.
 - Otros bancos pueden tener condiciones distintas.
 
-MODO publica un límite de ARS 2.500.000: su ayuda dice por día y su blog dice por pago. La tasa bancaria está 4,7% por encima de PTAX. Es 1,3% más barata que el mejor Pix en pesos. Es más cara que la tarjeta con dólares propios.
+MODO publica un límite de ARS 2.500.000: su ayuda dice por día y su blog dice por pago. La ayuda suma ARS 7.500.000 en total para los primeros 3 días, si el usuario ya pagaba con MODO. La tasa bancaria está 4,7% por encima de PTAX. Es 1,3% más barata que el mejor Pix en pesos. Es más cara que la tarjeta con dólares propios.
 
 ### 4.4 Infraestructura
 
@@ -345,54 +359,60 @@ Esta sección resume normas. No es asesoramiento legal ni contable.
 
 | Tema | Estado al 24/12/2026 | Efecto posible |
 |---|---|---|
-| [Resolución BCB 561](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=561) | Desde el 1/10/2026 prohíbe liquidar eFX con activos virtuales [V] | **Alto.** Puede afectar a billeteras con riel cripto |
-| [Resolución BCB 521](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=521) | Permite pagos internacionales con activos virtuales a prestadores autorizados [V] | Deja abierta una vía cripto regulada |
-| Pix internacional oficial | El BCB estudia conexiones, sin países ni fechas ([Cointelegraph, 10/8/2026](https://cointelegraph.com.br/news/central-bank-aims-to-connect-pix-with-other-countries)) [V] | Bajo a corto plazo |
+| [Resolución BCB 561](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=561) | Desde el 1/10/2026 prohíbe liquidar eFX con activos virtuales [V] | **Alto.** Regula el tramo brasileño del pago, no a la billetera argentina. Ver [12.4](#124-preguntas-legales) |
+| [Resolución BCB 521](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=521) | Permite pagos internacionales con activos virtuales a prestadores autorizados. Les prohíbe mover fondos de terceros con esos servicios. Exceptúa a quienes sirven a una institución autorizada a operar en cambio (art. 76-A, § 3). [V] | Deja una vía cripto regulada, pero limitada. [E: lectura del texto] |
+| Pix internacional oficial | El BCB y el Banco Central Europeo estudian conectar Pix con TIPS desde el 24/9/2026. No hay fecha de lanzamiento. ([Agência Gov, 29/9/2026](https://agenciagov.ebc.com.br/noticias/202609/pix-e-tips-parceria-entre-brasil-e-europa-abre-caminho-para-pagamentos-globais-instantaneos)) [V] | Bajo a corto plazo |
 | Alipay+ y Pix | Conexión privada anunciada el 19/11/2026 ([TechTudo](https://www.techtudo.com.br/noticias/2026/11/pix-chega-a-mais-de-50-carteiras-digitais-internacionais-veja-o-que-muda-edapps.ghtml)) [V] | Sin billetera argentina nombrada |
-| IOF, impuesto a operaciones financieras | 0,38% sobre ingresos de divisas, según [un estudio jurídico](https://www.barbieriadvogados.com/iof/) [S] | Sin efecto separado confirmado para el viajero |
+| IOF, impuesto a operaciones financieras | 0,38% es la tasa residual para ingresos de divisas ([Decreto 6.306/2007, art. 15-B, inciso XXV](https://www2.camara.leg.br/legin/fed/decret/2007/decreto-6306-14-dezembro-2007-566561-normaatualizada-pe.pdf)) [V]. Su redacción de 2025 se discute ante el Supremo Tribunal Federal (causa ADC 96). Una decisión provisoria de julio de 2025 la restableció. No se halló un fallo final. [S] Ningún texto hallado nombra a Pix pagado desde el exterior. | Si se aplica, llegaría dentro de la tasa. [E] |
 | Drex, moneda digital del BCB | Plataforma piloto apagada en noviembre de 2025 ([Central do Varejo, 9/10/2026](https://centraldovarejo.com.br/drex-o-que-e-e-em-que-fase-esta-o-real-digital-do-bc/)) [V] | Ninguno |
 
-**Pregunta abierta.** No se halló una explicación pública de kamiPay ni de las billeteras sobre el riel usado desde el 1/10/2026. ARQ sí informa que sus saldos son activos virtuales. Pix en pesos seguía funcionando en diciembre.
+**Pregunta abierta.** No se halló una explicación pública de kamiPay ni de las billeteras sobre el riel usado desde el 1/10/2026. ARQ sí informa que sus saldos son activos virtuales. Fiwind describe una conversión por USDT, en una página del 6/8/2026 que sigue en línea. Pix en pesos seguía funcionando en diciembre.
 
 ### 5.2 Argentina: impuestos
 
-El cargo a la tarjeta es una **percepción del 30%**, un pago a cuenta de Ganancias o Bienes Personales. No es un impuesto a los bancos. El Impuesto PAIS terminó en diciembre de 2024.
+El cargo a la tarjeta es una **percepción del 30%**, un pago a cuenta de Ganancias o Bienes Personales. No es un impuesto a los bancos. El Impuesto PAIS terminó en diciembre de 2024. La compra de dólares para ahorro por personas humanas está exenta del 30%. [V] ([RG ARCA 5617/2024, art. 2, inciso e](https://biblioteca.afip.gob.ar/dcp/REAG09005617_2024_12_18))
 
 | Forma de pago | Moneda de débito | ¿Aplica el 30%? | Evidencia |
 |---|---|---|---|
 | Tarjeta pagada en pesos | Pesos | Sí | [V] [RG ARCA 5617/2024, art. 1](https://biblioteca.afip.gob.ar/dcp/REAG09005617_2024_12_18) |
 | Tarjeta o Pix bancario con dólares propios | Dólares | No | [V] Misma norma |
-| Pix en dólares o cripto desde una billetera no bancaria | Dólares o cripto | Se supone que no | [S] Falta confirmarlo con un contador |
-| Pix en pesos vía dólar financiero o cripto | Pesos | No, según la práctica de mercado | [S] No se halló un dictamen de ARCA |
-| Pix en pesos vía MULC | Pesos | Sí | [V] Misma norma |
+| Pix en dólares o cripto desde una billetera no bancaria | Dólares o cripto | No, según el texto | [E] Lectura del art. 1; no se halló un dictamen de ARCA |
+| Pix en pesos vía dólar financiero o cripto | Pesos | No, si el pago no accede al MULC | [E] Lectura del art. 1; no se halló un dictamen de ARCA. Algunas billeteras usan entidades con acceso al mercado oficial, según [Bloomberg Línea, 16/12/2026](https://www.bloomberglinea.com/latinoamerica/argentina/vacaciones-en-brasil-desde-argentina-cuanto-mas-caro-sale-pagar-con-pix-que-con-tarjeta-y-como-evitar-el-30/). La nota no las nombra. |
+| Pix en pesos vía MULC | Pesos | Sí, si se trata como pago de un consumo | [E] Lectura del art. 1, inciso b: «cualquier otro medio de pago equivalente». Es dudoso si el banco primero vende dólares al usuario, porque el art. 2, inciso e, exime esa compra. |
 
 **Recuperación del 30%:**
 
 - Quien paga Ganancias o Bienes Personales lo descuenta en su declaración.
 - Quien no es contribuyente puede pedir la devolución al terminar el año. Los pedidos por 2026 abren el 1/1/2027. ([Blog del Contador, 10/12/2026](https://blogdelcontador.com.ar/compras-tarjeta-exterior-devolucion-percepcion-30-arca-2027/)) [V]
-- La percepción se cobra al pagar el resumen. Si se paga en enero de 2027, el pedido pasaría a 2028. [E: interpretación propia]
+- Con tarjeta de crédito, la percepción se cobra con el resumen. Si se cobra en enero de 2027, el pedido pasaría a 2028. Con tarjeta de débito, se cobra en la fecha del débito. [E: lectura de la RG 5617, arts. 5 y 8]
 - No se halló un plazo de pago publicado.
 
 ### 5.3 Argentina: cambios, cripto y bancos
 
 - No se halló una norma del BCRA que nombre a Pix. [V para los textos ordenados consultados]
-- Al Pix bancario le cabe la regla de consumos en el exterior con débito inmediato. Toma por defecto la cuenta en moneda extranjera. [V] ([Exterior y Cambios, punto 4.1.2](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-excbio.pdf))
+- El BCRA regula los consumos en el exterior con débito inmediato en una cuenta bancaria. El cliente puede elegir una cuenta en pesos o en moneda extranjera. Si tiene una en moneda extranjera, esa es la cuenta por defecto. [V] Aplicar esa regla al Pix bancario es una lectura del texto. [E] ([Exterior y Cambios, punto 4.1.2](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-excbio.pdf))
 - Las billeteras con cuentas de pago no pueden operar activos digitales no autorizados. [V] ([BCRA, proveedores de pago, punto 4.6, texto al 4/12/2026](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-psp.pdf))
-- Los bancos no pueden ofrecer cripto. Un funcionario del BCRA descartó cambios en 2026. [V] ([Criptoinforme, octubre de 2026](https://criptoinforme.com/legal/bcra-cripto-bancos-segundo-mandato-milei/))
-- En diciembre de 2025, el BCRA negó a los bancos el riel cripto y el CCL para Pix, según [Infobae](https://www.infobae.com/economia/2025/12/24/pagos-con-pix-en-brasil-los-bancos-pierden-contra-las-fintech-y-se-quedan-fuera-de-un-millonario-negocio-en-el-verano/). [V]
+- Los bancos no pueden operar ni facilitar activos digitales no autorizados. [V] ([BCRA, servicios complementarios, punto 1.1, texto al 29/9/2026](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-servco.pdf))
+- Un funcionario del BCRA descartó cambios en 2026. [V] ([Criptoinforme, octubre de 2026](https://criptoinforme.com/legal/bcra-cripto-bancos-segundo-mandato-milei/))
+- El BCRA negó a los bancos el riel cripto y el CCL para Pix en diciembre de 2025. Lo informó [Infobae](https://www.infobae.com/economia/2025/12/24/pagos-con-pix-en-brasil-los-bancos-pierden-contra-las-fintech-y-se-quedan-fuera-de-un-millonario-negocio-en-el-verano/). [V]
 
 ### 5.4 Reglas que alcanzarían a un comparador de pagos
 
 | Tema | Qué exige | Fuente |
 |---|---|---|
-| Referidos a proveedores cripto | Solo redirigir, con convenio escrito informado a la CNV en 5 días. La publicidad debe identificar al PSAV. Quien promociona un PSAV no puede promover a la vez el mercado de capitales, salvo una excepción acotada. | [RG CNV 1172/2026, arts. 33 a 35](https://www.argentina.gob.ar/normativa/nacional/norma-431259/texto) [V] |
-| Publicidad engañosa | Prohíbe inexactitudes y omisiones, incluso sobre precios | [Decreto 274/2019, art. 11](https://servicios.infoleg.gob.ar/infolegInternet/anexos/320000-324999/322236/norma.htm) [V] |
-| Datos personales | Consentimiento y registro de la base de datos | [Ley 25.326, resumen de una consultora, 21/10/2026](https://www.dclatamgrc.com/ar/ley-25326) [I] |
+| Referidos a proveedores cripto | Solo redirigir, con un convenio entre las partes informado a la CNV en 5 días. El texto no aclara quién lo informa. La publicidad debe identificar al PSAV. Quien promociona un PSAV no puede promover a la vez el mercado de capitales, salvo una excepción acotada. | [RG CNV 1172/2026, arts. 33 a 35](https://www.argentina.gob.ar/normativa/nacional/norma-431259/texto) [V] |
+| Publicidad engañosa | Prohíbe inexactitudes y omisiones, incluso sobre precios | [Decreto 274/2019, art. 11](https://www.argentina.gob.ar/normativa/nacional/norma-322236/texto) [V] |
+| Datos personales | Consentimiento y registro de la base de datos | [Ley 25.326, arts. 5, 6, 21 y 24](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion) [V] |
 | Marca Pix | El BCB prohíbe combinar "Pix" con otras palabras para crear marcas | [Manual de marca Pix v1.6, 14/5/2025](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf) [V] |
 
-**Riesgo de nombre.** "pago-con-pix" choca con el manual de marca del BCB. Hay una excepción para acciones educativas, y quizá no cubra un comparador con afiliados. Otros sitios ya usan "Pix" en su nombre, pero eso no prueba permiso. No se verificó el alcance del manual en Argentina.
+**Riesgo de nombre.** Hay dos obstáculos distintos:
 
-Un nombre sin "Pix" evita este conflicto.
+- **Brasil:** "pago-con-pix" choca con el manual de marca del BCB. El manual exceptúa las acciones educativas e informativas, y el uso "Powered by Pix". No aclara si eso cubre a un comparador. El INPI brasileño reconoció el alto renombre de la marca mixta el 16/6/2026. [V] ([INPI Brasil](https://www.gov.br/inpi/pt-br/servicos/marcas/alto-renome))
+- **Argentina:** PIX ARGENTINA S.A. tiene "PIX" registrada en clase 36, servicios financieros, hasta 2031 y 2036. [V] ([INPI, actas 3996988 y 4674268](https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda/?Cod_Funcion=NQA0ADEA))
+
+Otros sitios usan "Pix" en su nombre, pero eso no prueba permiso. "COMPARAPIX" tiene solicitudes sin resolver en el INPI argentino.
+
+Ambos obstáculos surgen del uso de la palabra "Pix" en el nombre. [E: lectura de las fuentes]
 
 **Límite de contenido.** Comparar costos de pago difiere de recomendar MEP, títulos o cripto como inversión. Lo segundo puede activar otras reglas.
 
@@ -401,7 +421,7 @@ Un nombre sin "Pix" evita este conflicto.
 | Fecha | Evento |
 |---|---|
 | 1/1/2027 | Abren los pedidos de devolución del 30% por 2026 |
-| 31/5/2027 | Último día para que los prestadores eFX no autorizados pidan autorización al BCB |
+| 31/5/2027 | Último día para que los prestadores eFX no autorizados, que ya operaban, pidan autorización al BCB. [V] ([Resolución BCB 277, art. 56-B](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=277)) |
 | 1/7/2027 | Rigen las reglas de crédito dentro de Pix ([Resolución BCB 603](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=603)) |
 | Octubre de 2027 | Elecciones en Argentina |
 
@@ -412,12 +432,12 @@ Un nombre sin "Pix" evita este conflicto.
 ### 6.1 El MED: qué cubre y qué no
 
 - **Plazo:** hasta **80 días** desde la transferencia. [V] ([Agência Brasil, 1/9/2026](https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe))
-- **Cubre:** estafa, fraude y coerción. Las fallas operativas siguen un trámite aparte entre instituciones. ([BCB, Guía del MED](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf)) [V]
-- **No cubre:** errores del usuario, arrepentimiento ni conflictos comerciales.
+- **Cubre:** estafa, fraude y coerción. También cubre fallas operativas de las instituciones, con otro trámite. ([BCB, Guía del MED](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf)) [V]
+- **No cubre:** errores del usuario, arrepentimiento ni conflictos comerciales. Tampoco cubre un fraude si el dinero llegó a la cuenta de un tercero de buena fe. [V] (Reglamento de Pix, art. 41-B, § 1; [BCB, Guía del MED](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf))
 - **Resultado típico:** entre enero y octubre de 2026 se devolvió el 13,2% del valor aceptado. Se aceptó el 9,1% de los pedidos. [V] ([Vini Ensina, 22/12/2026](https://viniensina.com.br/golpe-do-pix/))
 - **Conviene reclamar de inmediato.** La devolución depende de que el dinero siga en las cuentas rastreadas.
 
-**No prometer que el MED protege al usuario argentino.** La institución que envía el Pix inicia el reclamo. No se halló ninguna billetera argentina que documente ese trámite.
+**Quien paga desde una billetera argentina no puede iniciar el MED de forma directa.** La institución que envía el Pix inicia el reclamo. El reglamento exige una cuenta en una institución participante de Pix. [ARQ](https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil) informa que esas disputas solo están disponibles para cuentas registradas en Brasil. [V] No se halló otra billetera argentina que documente el trámite.
 
 ### 6.2 Qué dicen los términos de los proveedores
 
@@ -429,7 +449,10 @@ Un nombre sin "Pix" evita este conflicto.
 | [ARQ](https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil) | Si el destinatario devuelve, acredita a la tasa original. Un pago hecho en pesos vuelve como dólares digitales. |
 | [Cuenta DNI](https://www.bancoprovincia.com.ar/CDN/Get/tyc_pagos_internacionales) | El pago no se revierte. El reclamo va al comercio. |
 | [Prex](https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/que-hago-si-mi-pago-fue-exitoso-pero-la-persona-del-comercio-no-lo-recibio) | No revierte pagos por motivos ajenos a sus sistemas. |
-| Mercado Pago, Belo, Brubank | Términos equivalentes no hallados o no accesibles |
+| [Brubank](https://help.brubank.com/es/articles/11380154-terminos-y-condiciones) | El pago confirmado es irreversible. |
+| [Global66](https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/) | Una devolución del comercio se acredita de inmediato. |
+| [P2P.me](https://p2p.me/fees-and-limits) | La orden completada no se revierte; admite disputas en la app. |
+| Mercado Pago, Belo | Términos no accesibles |
 
 ### 6.3 Estafas y problemas
 
@@ -454,7 +477,7 @@ Revisión del 24/12/2026. "No" significa "no se halló".
 
 | Herramienta | Tasas en vivo | Historial | Guías | Guía de estafas | Alerta por umbral | Pix y tarjeta | Ingresos visibles |
 |---|---|---|---|---|---|---|---|
-| [ComparaPix.ar](https://comparapix.ar/) | Sí; 38 proveedores listados, 19 con precio en pesos visible | 30 días | Sí | Sí | No | Sí | Referidos, afiliados de viaje, banners, donaciones |
+| [ComparaPix.ar](https://comparapix.ar/) | Sí; 38 proveedores listados, 19 con precio en pesos visible. Dos de esos 19 no son Pix en pesos: Real Cocos es tarjeta y Credicoop exige cuenta en dólares | 30 días | Sí | Sí | No | Sí | Referidos, afiliados de viaje, banners, donaciones |
 | [CriptoYa](https://criptoya.com/pix) | Sí, 22 proveedores | Sí, extensión sin verificar | No | No | No | No | Enlaces patrocinados, donaciones |
 | [Dolarito](https://www.dolarito.ar/cotizacion/pagos-pix) | Sí, con datos de ComparaPix | No | Parcial | No | No | Sí | Sin revisar |
 | [comparapix.com.ar](https://comparapix.com.ar/) | Sí, 20 billeteras | No | Sí | Sí | No | Sin revisar | AdSense, referidos declarados |
@@ -464,7 +487,7 @@ Revisión del 24/12/2026. "No" significa "no se halló".
 Herramientas cercanas:
 
 - [Piggy](https://piggy.com.ar/calculadora-pagar-brasil/) compara Pix, tarjeta y efectivo con tasas editables.
-- [Compara Ar](https://apps.apple.com/ar/app/compara-ar/id6745492512) muestra tasas de Pix en iPhone. Vende una versión Pro a USD 0,99.
+- [Compara Ar](https://apps.apple.com/ar/app/compara-ar/id6745492512) muestra tasas de Pix en iPhone. Vende una versión Pro a USD 0,99 y USD 9,99; la página no indica el período.
 - FinanzasArgy tiene 305.600 seguidores en X y ninguna sección de Pix. Podría entrar rápido.
 
 ### 7.2 El líder: ComparaPix.ar
@@ -519,21 +542,21 @@ Visitas y visitantes son métricas distintas. No se deben comparar en forma dire
 | Período | Llegadas | Variación |
 |---|---|---|
 | 2024 | 1.960.182 ([Embratur, Insights de Mercado Argentina 2025](https://embratur.com.br/wp-content/uploads/2025/02/2025-Insights-de-Mercado-Argentina.pdf)) | n/a |
-| 2025 | 3.386.823 | +72% |
+| 2025 | 3.386.823 | +73% |
 | Enero-noviembre de 2026 | 2.640.455 | -15,3% |
 | 2026 completo | ~2,9 millones [E] | ~-15% |
 
 Fuente [V]: Embratur, vía [Agência Gov, 15/12/2026](https://agenciagov.ebc.com.br/noticias/202612/brasil-supera-8-2-milhoes-de-turistas-estrangeiros-em-2026-e-antecipa-meta-prevista-para-o-proximo-ano), [Infobae, 12/1/2026](https://www.infobae.com/economia/2026/01/12/la-cantidad-de-turistas-argentinos-que-viajaron-a-brasil-crecio-un-72-durante-2025/) y [NSC Total, 19/12/2026](https://www.nsctotal.com.br/economia/apos-queda-de-25-na-chegada-de-argentinos-a-sc-em-novembro-setor-turistico-ve-verao-com-cautela).
 
 - Son ingresos al país, no personas únicas.
-- INDEC, el instituto de estadística argentino, da cifras más altas. No mezclar ambas series.
-- **Señales para el verano 2027 [I]:** Las principales plataformas de viaje informan más de 76% de aumento en consultas por playas de Brasil. La nota no las nombra. ([Examedia, 20/12/2026](https://www.examedia.com.ar/portada/post/88463904)) En noviembre las llegadas todavía caían 17,1%.
+- INDEC, el instituto de estadística argentino, usa otro método y da cifras algo distintas. No mezclar ambas series.
+- **Señales para el verano 2027 [I]:** una nota informa más de 76% de aumento en consultas por playas de Brasil. Cita a plataformas de viaje sin nombrarlas. ([Examedia, 20/12/2026](https://www.examedia.com.ar/portada/post/88463904)) En noviembre las llegadas todavía caían 17,1%.
 - **Viajes y uso de Pix pueden ir en sentidos opuestos.** Takenos informa 36% más uso de Pix en noviembre de 2026 que un año antes. [I] ([El Debate, 19/12/2026](https://eldebate.com.ar/vacaciones-en-brasil-cuanto-gastan-por-dia-los-argentinos-y-por-que-crece-el-uso-de-pix/))
-- **Rango de análisis:** -15%, 0% y +15% en viajes. [E]
+- **Rango usado en [10.1](#101-gasto-anual-con-pix):** 2,60 M, 2,88 M y 3,20 M de llegadas. Equivale a -10%, 0% y +11% frente al caso base. [E]
 
 ### 8.2 Gasto por viaje
 
-INDEC mide solo los viajes por Ezeiza y Aeroparque [V; gasto por viaje: E]:
+INDEC publica este detalle solo para los viajes por Ezeiza y Aeroparque. [V] El gasto por viaje es el gasto total dividido por los turistas. [E] Las cuentas son USD 609,2 M ÷ 612.900 y USD 200,4 M ÷ 221.200:
 
 | Trimestre | Noches | Gasto por día | Gasto por viaje |
 |---|---|---|---|
@@ -568,20 +591,20 @@ La adopción y la intensidad son métricas distintas:
 
 Dos indicadores, con enero de 2026 = 100. Miden cosas distintas y ninguno mide volumen de pagos.
 
-| Mes | Visitantes de ComparaPix [I] | Llegadas a Brasil [V; derivados: E] |
+| Mes | Visitantes de ComparaPix [I] | Llegadas a Brasil [V] |
 |---|---|---|
-| Diciembre de 2025 | 60 | sin dato |
+| Diciembre de 2025 | 60 | 36 |
 | Enero de 2026 | 100 | 100 |
 | Febrero | 57 | 73 |
-| Marzo | 40 | ~49 (derivado) |
-| Abril | 24 | ~17 (promedio abril, junio y julio) |
+| Marzo | 40 | 49 |
+| Abril | 24 | 21 |
 | Mayo | 17 | 14 |
-| Junio | 15 | ver abril |
-| Julio-septiembre (promedio) | 20 | sin dato completo |
-| Octubre | 39 | sin dato |
+| Junio | 15 | 9 |
+| Julio-septiembre (promedio) | 20 | 17 |
+| Octubre | 39 | 17 |
 | Noviembre | 54 | 20 |
 
-Fuentes: [ComparaPix](https://api.comparapix.ar/api/v1/analytics/traffic); llegadas de enero de [O Sul](https://www.osul.com.br/menos-argentinos-e-mais-europeus-chegada-de-turistas-internacionais-no-brasil-cai-55-em-janeiro/), febrero de [Secom](https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/03/brasil-recebe-mais-de-2-6-milhoes-de-turistas-internacionais-nos-primeiros-dois-meses-de-2026), primer trimestre de [Agência Gov](https://agenciagov.ebc.com.br/noticias/202604/brasil-tem-o-melhor-primeiro-trimestre-da-historia-na-chegada-de-turistas-internacionais), mayo de [Report News](https://reportnews.la/blog/2026/07/01/la-argentina-es-el-mayor-proveedor-de-turistas-hacia-brasil/), enero-julio de [Radar de Viajes](https://www.radardeviajes.com.ar/2026/08/brasil-marca-un-record.html) y noviembre de NSC Total (ver 8.1).
+Fuentes: [ComparaPix](https://api.comparapix.ar/api/v1/analytics/traffic); llegadas del [Ministerio de Turismo de Brasil, datos abiertos](https://dados.turismo.gov.br/api/3/action/package_show?id=chegada-de-turistas-internacionais).
 
 **Lectura:**
 
@@ -590,7 +613,7 @@ Fuentes: [ComparaPix](https://api.comparapix.ar/api/v1/analytics/traffic); llega
 - El dato es de un solo sitio. No distingue entre quien planifica y quien ya viaja.
 - Queda abierta la pregunta de cuánto uso ocurre en destino.
 - De abril a septiembre el tráfico es 80% menor que en enero, pero no desaparece.
-- La temporada actual ya empezó. Los próximos objetivos realistas son julio de 2027 y el verano 2028.
+- La temporada actual ya empezó. Al 24/12/2026 falta enero, el mes de mayor interés en la temporada anterior. Luego el interés cayó a 57 en febrero y a 40 en marzo. [I]
 
 ---
 
@@ -602,7 +625,7 @@ Fuentes: [ComparaPix](https://api.comparapix.ar/api/v1/analytics/traffic); llega
 - **Cómo conocieron Pix:** contactos personales (66%), publicidad (48,6%), búsqueda propia (26,6%). [I] Misma fuente.
 - **Cuándo lo activan:** 71% al llegar a Brasil. [I] ([kamiPay, 22/7/2026](https://kamipay.io/es/pix-vacaciones-invierno-argentina/))
 - **Edad:** el uso baja a 40,8% en mayores de 55 años. [I] Misma fuente que el motivo.
-- **Reseñas:** 50 reseñas de App Store mencionan Pix o Brasil desde enero de 2025. Hay 27 positivas y 23 negativas.
+- **Reseñas:** 50 reseñas de App Store mencionan Pix o Brasil desde enero de 2025. Hay 27 positivas y 23 negativas. [E: conteo propio sobre 300 reseñas de Belo y 100 de ARQ] Primera página de cada fuente: [Belo](https://itunes.apple.com/ar/rss/customerreviews/page=1/id=1575614708/sortby=mostrecent/json) y [ARQ](https://itunes.apple.com/ar/rss/customerreviews/page=1/id=1567954123/sortby=mostrecent/json).
 
 **Quejas repetidas en las reseñas:** cuenta bloqueada en viaje (unas 8), reintegros no acreditados (3), pagos fallidos y falta de soporte. El límite es fuerte: 47 de las 50 son de Belo. Las cifras salen de una lectura manual.
 
@@ -628,9 +651,9 @@ Todos son hipótesis. Ninguno se validó con usuarios.
 
 ### 9.3 Canales
 
-Orden propuesto como hipótesis:
+Orden tentativo según la evidencia hallada. Es una hipótesis:
 
-1. **Boca a boca y WhatsApp.** Es el canal con más respaldo.
+1. **Boca a boca.** El 66% conoció Pix por contactos personales (ver [9.1](#91-evidencia-disponible)). [I] No se midió el papel de WhatsApp.
 2. **Creadores de viajes.** El director de Belo les atribuye crecimiento. [I] ([Bloomberg Línea, 16/3/2025](https://www.bloomberglinea.com/latinoamerica/argentina/pix-es-cada-vez-mas-popular-entre-argentinos-la-startup-ya-procesa-mas-de-us150-millones/))
 3. **Buscadores.** El tráfico de ComparaPix prueba que hay demanda. Falta el volumen por palabra clave.
 4. **Asistentes de IA.** Dos comparadores ya apuntan a este canal.
@@ -640,7 +663,7 @@ Orden propuesto como hipótesis:
 
 ## 10. Tamaño de mercado y monetización
 
-**Todas las cifras de esta sección son estimaciones propias [E].** Los supuestos marcados con * no tienen fuente.
+**Todas las cifras de esta sección son estimaciones propias [E].** Los supuestos marcados con * no tienen fuente. El gasto por viaje de 10.1 también es un supuesto. Con datos de INDEC resultan USD 906 y 994, solo para viajes por dos aeropuertos (ver [8.2](#82-gasto-por-viaje)).
 
 ### 10.1 Gasto anual con Pix
 
@@ -679,7 +702,7 @@ La versión anterior suponía una comisión de 1% sobre el volumen. No se halló
 | Alto | 1.200.000* | 65% | 10% | USD 8 | USD 624.000 |
 
 - 734.000 es la suma mensual de ComparaPix entre diciembre de 2025 y noviembre de 2026. Cuenta más de una vez a quien vuelve.
-- ComparaPix registra 0,64 clics por visitante en 30 días. Es un techo, no un respaldo directo.
+- ComparaPix registra 0,64 clics por visitante en 30 días. Una persona puede hacer varios clics. El caso base (60%) queda cerca de ese dato y el caso alto (65%) lo supera.
 - Un comparador que incluya tarjetas y bancos no cobraría por esos clics. Si la mitad de los clics no paga, el caso base del año 1 baja a USD 10.800.
 
 **Año 1 (SOM).** Misma fórmula y mismas tasas que el SAM:
@@ -690,7 +713,7 @@ La versión anterior suponía una comisión de 1% sobre el volumen. No se halló
 | Base | 150.000 | **USD 21.600** |
 | Alto | 350.000 | **USD 182.000** |
 
-No se suman ingresos por viajes: falta una tarifa. Tampoco por suscripción: su viabilidad es baja (ver 10.4).
+No se suman ingresos por viajes: falta la tasa de conversión. Sí hay una tarifa pública para Saily, un vendedor de eSIM (chip digital). La red de afiliados Travelpayouts informa 15% de cada compra, con atribución de 30 días. [I] ([Travelpayouts, 24/12/2026](https://www.travelpayouts.com/en/offers/saily-partner-program/)) Tampoco se suma la suscripción: su viabilidad es baja (ver 10.4).
 
 La versión anterior proyectaba USD 50.000 a 150.000 en el año 1. La proyección del año 2 se elimina hasta tener datos reales.
 
@@ -706,6 +729,8 @@ La versión anterior proyectaba USD 50.000 a 150.000 en el año 1. La proyecció
 | [Ripio](https://terms.ripio.com/ar/ripio-promocion-referidos) | 0,50% de compras y ventas por 6 meses | Tope de USD 500; plazo general vencido el 31/1/2026 |
 
 Son programas entre usuarios. Un comparador necesita un contrato comercial. No se halló ninguna tarifa pública para ese caso.
+
+**Tensión con la restricción de la [sección 12](#12-ventaja-defendible-factibilidad-y-preguntas-abiertas).** Los ingresos de 10.2 suponen contratos con billeteras. El proyecto no depende de otras personas. Sin esos contratos, los montos de 10.2 quedan sin respaldo.
 
 ### 10.4 Modelos
 
@@ -730,7 +755,7 @@ Sin probabilidades numéricas: no hay método que las respalde.
 | La brecha entre CCL y oficial cambia el orden | Ocurre hoy | Alto | Un orden fijo queda desactualizado |
 | El líder suma funciones y cierra brechas | Antecedente: publicó seis guías el 22/12/2026 | Alto | Una función sola no protege |
 | Brasil restringe el riel cripto | Ocurrió el 1/10/2026; efecto desconocido | Alto | Una billetera puede cambiar o cortar el servicio |
-| Dependencia de dos fuentes de tasas | Ocurre hoy | Alto | Una falla de la fuente deja sin tasas |
+| Dependencia de una sola API utilizable para tasas de Pix (CriptoYa) | Ocurre hoy | Alto | Una falla de esa API corta la lectura automática de tasas |
 | Consejo equivocado por tasa vieja | Probado: hay cotizaciones de 8 meses | Alto | Un dato sin fecha puede dañar al usuario |
 | Reclamo por la marca "Pix" | Riesgo identificado | Alto | El nombre actual está en riesgo |
 | Caen los viajes a Brasil | Ocurrió en 2026 | Medio | El ingreso baja con los viajes |
@@ -776,6 +801,7 @@ Prueba del 24/12/2026: 10 campos en 10 proveedores, 100 datos en total.
 
 - El primer conteo daba 71 y 62. Incluía seis páginas sobre la tasa sin un valor vigente; cinco remiten a la app.
 - La segunda revisión no pudo abrir Santander. Sin sus datos, el resultado baja a 59 y 51.
+- Una prueba posterior sí leyó Prex, que aquí figura sin lectura automática. El conteo de 57 no la incluye.
 
 | Proveedor | Datos oficiales, de 10 | Lectura automática |
 |---|---|---|
@@ -785,8 +811,8 @@ Prueba del 24/12/2026: 10 campos en 10 proveedores, 100 datos en total.
 | [Galicia](https://www.galicia.ar/personas/app-galicia/pagos/pix) | 7 | Sí, por un formato sin documentar |
 | [Cocos](https://intercom.help/cocoscapital/es/articles/17711149-como-pago-con-pix-en-brasil-desde-cocos) | 7 | Sí en su centro de ayuda; revisar antes su robots.txt |
 | [Macro](https://www.macro.com.ar/operacionessimples/modo) | 6 | Sí |
-| [Prex](https://www.prexcard.com.ar/pix-brasil) | 8 | No: bloquea la consulta |
-| [Santander](https://ayuda.santander.com.ar/9J3M7PSZJG-1/article/SMFJQ8IL8N-como-pagar-con-qr-pix-brasil-desde-tu-cuenta-dolares/) | 6 | Dudosa: funcionó una vez y después bloqueó |
+| [Prex](https://www.prexcard.com.ar/pix-brasil) | 8 | Depende del cliente: bloqueó una prueba y respondió a otra |
+| [Santander](https://ayuda.santander.com.ar/9J3M7PSZJG-1/article/SMFJQ8IL8N-como-pagar-con-qr-pix-brasil-desde-tu-cuenta-dolares/) | 6 | Intermitente: respondió y bloqueó el mismo día |
 | [Banco Nación](https://www.bna.com.ar/Personas/TarjetasDeCredito/PreguntasFrecuentes) | 4 | Sí, pero sin datos propios de Pix |
 | Mercado Pago | 0 | No: bloquea la consulta |
 
@@ -794,7 +820,7 @@ Prueba del 24/12/2026: 10 campos en 10 proveedores, 100 datos en total.
 
 - **Buenos:** devoluciones y dólares externos (9 de 10); disponibilidad, moneda y requisitos (8 de 10).
 - **Parciales:** pago del resumen en dólares (7), comisión de Pix (6), límite de Pix (5) y comisión de la tarjeta de débito (5).
-- **Faltante:** ningún proveedor publica una tasa de Pix vigente. La fuente pública hallada es CriptoYa.
+- **Faltante:** ninguno de los 10 proveedores publica una tasa de Pix vigente. Hay dos fuentes públicas: la API de CriptoYa y la página web de ComparaPix. La API de ComparaPix no sirve; ver [3.3](#33-fuentes-de-datos-disponibles).
 
 **Contradicciones halladas en fuentes oficiales:**
 
@@ -819,19 +845,25 @@ Una lectura automática sin control humano repetiría estos errores.
 | ¿Cuántos viajeros tienen dólares en cuenta? | 70% del gasto se paga con moneda propia; mide gasto, no personas | Proporción de personas |
 | ¿Cada cuánto cambian las reglas? | Galicia, Lemon y Banco Nación muestran versiones distintas en el tiempo | Frecuencia medida |
 | ¿Cuánto cuesta mantener los datos? | 57 de 100 se leen con una consulta automática; los cambios requieren control humano | Horas reales |
-| ¿Un sitio nuevo consigue tráfico? | ComparaPix muestra demanda en un solo sitio | Tráfico propio; 6.400 visitantes en un mes de julio a septiembre equivalen al caso base |
-| ¿Cuánto cobra de verdad cada tarjeta? | Visa: 0,3-0,4% sobre PTAX en 4 días | Mastercard y cargos de cada banco |
-| ¿Pagan los afiliados de viaje? | ComparaPix registra clics | Tarifas y condiciones |
+| ¿Un sitio nuevo consigue tráfico? | ComparaPix muestra demanda en un solo sitio | Tráfico propio. El caso base de 10.2 equivale a unos 6.400 visitantes por mes entre julio y septiembre. Fórmula: 150.000 × 20 ÷ 466. El 466 es la suma de los 12 índices mensuales de ComparaPix en 8.4. [E] |
+| ¿Cuánto cobra de verdad cada tarjeta? | Visa: 0,3-0,4% más cara que PTAX en 4 días | Mastercard y cargos de cada banco |
+| ¿Pagan los afiliados de viaje? | ComparaPix registra clics; Saily paga 15% por compra, según Travelpayouts (ver [10.2](#102-ingresos-posibles-por-afiliados)) | Tasa de conversión y tarifas de vuelos y seguros |
 
 **Límite de estas fuentes.** El tráfico y el uso muestran conducta, no motivos.
 
-### 12.4 Preguntas legales abiertas
+### 12.4 Preguntas legales
 
-1. Uso de "Pix" en marca y dominio, en Brasil y Argentina.
-2. Alcance de las reglas de la CNV sobre referidos a proveedores cripto.
-3. Tratamiento del 30% en Pix en pesos, y en Pix en dólares o cripto desde billeteras.
-4. Alcance de la Resolución BCB 561 sobre billeteras argentinas.
-5. Responsabilidad por mostrar una tasa incorrecta.
+Son lecturas del texto legal, no una opinión profesional. Las normas y su seguimiento están en [13.4](#134-normas).
+
+| Pregunta | Respuesta según el texto | Qué sigue abierto |
+|---|---|---|
+| ¿El 30% alcanza a Pix en pesos? | Solo si el pago accede al MULC. La norma exige pago en pesos y acceso a ese mercado. (RG 5617, art. 1) | No se halló un dictamen de ARCA. Fiwind informa que convierte a USDT, en una página anterior a octubre de 2026 (ver [2.4](#24-cadenas-de-conversión)). No se halló otra billetera que explique su riel. |
+| ¿Y a Pix en dólares o cripto? | No: la percepción cubre solo lo abonado en pesos. (RG 5617, art. 1) | Ningún texto oficial nombra saldos cripto |
+| ¿Las reglas de la CNV alcanzan a un comparador? | A los referidos pagos hacia proveedores cripto, sí. Comparar sin derivar clientes no encaja en el texto. (Normas CNV, Título XIV, arts. 33 a 35) | Un enlace gratuito es dudoso |
+| ¿Quién responde por una tasa incorrecta? | La publicidad inexacta que pueda inducir a error sobre el precio tiene sanciones. La ley de consumo alcanza al proveedor profesional, aun si el servicio es gratis. (Decreto 274/2019, arts. 11 y 57; Ley 24.240, arts. 1, 2 y 4) | Si un comparador es «proveedor» o hace «publicidad». Los afiliados pagos acercan el caso a ambas figuras. No se hallaron fallos. |
+| ¿Se puede usar "Pix" en la marca? | Es riesgoso en ambos países (ver [5.4](#54-reglas-que-alcanzarían-a-un-comparador-de-pagos)) | El uso descriptivo en Argentina |
+| ¿La Resolución 561 alcanza a las billeteras argentinas? | No en forma directa. Obliga al prestador en Brasil y prohíbe cripto en ese tramo. (Resolución 277, arts. 49 a 50-B) | El rol legal de kamiPay en Brasil |
+| ¿Un pagador desde el exterior puede usar el MED? | No de forma directa: el reclamo sale de una cuenta en una institución de Pix. (Reglamento anexo a la Resolución 1, arts. 3, incisos VI y XXI, y 41-C) | Si la institución brasileña debe reclamar por él |
 
 ### 12.5 Hechos principales
 
@@ -839,40 +871,212 @@ Una lectura automática sin control humano repetiría estos errores.
 2. El orden cambia con el mercado. Un ganador fijo queda desactualizado.
 3. Los bancos, la tarjeta en dólares y el efectivo son parte de la comparación.
 4. Los límites diarios pueden impedir un pago.
-5. El MED tiene un plazo de 80 días y no cubre errores.
+5. El MED tiene un plazo de 80 días y no cubre errores del usuario.
 6. ComparaPix.ar es el líder y ofrece historial, guías y calculadora gratis.
 7. El tráfico de ComparaPix sube desde octubre. Es un solo sitio.
 
 ---
 
-## 13. Fuentes
+## 13. Registro de fuentes para actualización automática
 
-Los enlaces de cada dato están junto al dato. Esta lista reúne las principales y sus límites.
+Esta sección indica dónde se consulta cada dato y cómo detectar un cambio. Cada fila da un identificador, el dato, la fuente enlazada, el último valor o estado y la señal de cambio.
 
-### Primarias
+**Fecha de consulta: 24/12/2026.** Las filas bloqueadas o intermitentes lo indican. "Lectura simple" indica si una consulta sin navegador devuelve el dato.
 
-- BCB: [PTAX y Pix, datos abiertos](https://dadosabertos.bcb.gov.br/); [Resolución 561](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=561); [Resolución 521](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolução%20BCB&p2=521); [Guía del MED](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf); [Manual de marca](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf)
-- BCRA: [Exterior y Cambios](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-excbio.pdf); [Proveedores de servicios de pago](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-psp.pdf)
-- ARCA: [RG 5617/2024](https://biblioteca.afip.gob.ar/dcp/REAG09005617_2024_12_18)
-- CNV: [RG 1172/2026](https://www.argentina.gob.ar/normativa/nacional/norma-431259/texto)
-- INDEC: [Turismo internacional, octubre de 2026](https://www.indec.gob.ar/uploads/informesdeprensa/eti_10_26EACC4AA4BC.pdf)
+### 13.1 Reglas de lectura
 
-### Con interés comercial
+1. **Un código 200 no prueba éxito.** ICBC, Mercado Pago, ARCA y la API de ComparaPix devolvieron 200 sin el dato. Exigir el texto y la fecha esperados.
+2. **Si falta el dato, fallar.** Conservar la fecha anterior y no presentar un valor viejo como verificado.
+3. **Un cambio legal requiere lectura humana.** Las listas de modificaciones mezclan reformas con normas complementarias.
+4. **Partir de la página índice.** Los PDF viejos siguen en línea y los nuevos cambian de dirección.
+5. **Respetar bloqueos y pausas.** argentina.gob.ar pide 10 segundos entre consultas.
+
+**El acceso depende del cliente.** Prex y la ayuda de Lemon rechazaron una herramienta y respondieron a otra. Santander alternó entre 200 y 403 el mismo día. Las pruebas salieron de una sola red.
+
+### 13.2 Tasas
+
+Frecuencia sugerida: diaria. Las tasas de Pix cambian dentro del día. El 24/12/2026, Cocos subió 1% en CriptoYa en unos 50 minutos y perdió el primer puesto. Una lectura diaria de `pix-billeteras` no alcanza para ordenar billeteras.
+
+| ID | Dato | Fuente | Valor y fecha | Señal de cambio | Lectura simple | Respaldo |
+|---|---|---|---|---|---|---|
+| `ptax` | Real por dólar, PTAX venta | [BCB, API PTAX](https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@a,dataFinalCotacao=@b)?@a='12-14-2026'&@b='12-24-2026'&$format=json&$orderby=dataHoraCotacao%20desc&$top=1) | 5,6568 (23/12) | `dataHoraCotacao` | Sí | `ptax-sgs` |
+| `ptax-sgs` | El mismo dato | [BCB, serie 1](https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/3?formato=json) | 5,6568 (23/12) | `data` | Sí | [BCE, tasas de referencia](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), como control |
+| `usd-minorista` | Dólar oficial y billete de real | [Banco Nación, tabla Billetes](https://www.bna.com.ar/Personas) | 1.655 venta; real: 30.000 cada 100 unidades, es decir, 300 (23/12) | Fecha y hora de la tabla; fallar si falta la nota "cada 100 unidades" | Sí; no confundir con la tabla Divisas | DolarAPI para el dólar; ninguno para el real |
+| `usd-promedio` | Control del dólar minorista | [BCRA, variable 4](https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias?limit=20) | 1.656,60 (23/12) | `ultFechaInformada` | Sí | `usd-mayorista`, solo como referencia |
+| `usd-mayorista` | Dólar mayorista; no usar para tarjeta | [BCRA, cotizaciones](https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones) | 1.629 (23/12) | `results.fecha` | Sí | BCRA, variable 5 |
+| `mep-ccl` | MEP y CCL | [DolarAPI](https://dolarapi.com/v1/dolares) | Venta: 1.663,1 y 1.751,3 (23/12) | Fecha de [ArgentinaDatos](https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa) | Sí | [Ámbito](https://mercados.ambito.com/dolarrava/mep/variacion), como control |
+| `mep-ccl-byma` | MEP y CCL, fuente primaria | [BYMA](https://byma.com.ar) | 1.660,85 y 1.756,53 (23/12) | "Datos al" | Sí, pero sus términos lo prohíben | Control manual |
+| `pix-billeteras` | Tasa de Pix por billetera | [CriptoYa, API Pix](https://criptoya.com/api/pix) | 22 proveedores (24/12). En pesos, leer `ask` de `BRL-ARS`; en dólares, `bid` de `USD-BRL`; en cripto, `bid` de `USDT-BRL` o `USDC-BRL` | `time` de cada proveedor | Sí | **Ninguno independiente** |
+| `pix-bancos` | Tasa de Pix de bancos y Binance | [ComparaPix, página](https://comparapix.ar/) | Bancos: 0,1851 USD por real (Macro: 0,1852); Binance: 0,1773 (24/12) | Cambio del valor. `updatedAt` solo indica la hora de refresco | Sí, en el HTML; solo control manual. Su API devuelve un relleno | Ninguno hallado |
+| `usd-cripto` | Dólar cripto | [CriptoYa, API dólar](https://criptoya.com/api/dolar) | USDT 1.750,0 venta (24/12) | `timestamp` | Sí | DolarAPI, `cripto` |
+| `tarjeta-30` | Dólar tarjeta | Cálculo: `usd-minorista` × 1,30. La norma usa el cierre del último día hábil previo al resumen, liquidación o factura | 2.151,5 (23/12) | Cambio en `usd-minorista` o en `ar-rg5617` | Sí | DolarAPI, `tarjeta` |
+| `visa` | Tasa de Visa | [Calculadora de Visa](https://www.visa.com/en-us/personal/travel/exchange-rate-calculator) | 5,6390 (23/12) | `lastUpdatedVisaRate` en la respuesta JSON | No en la página: el dato llega por una dirección JSON sin documentar. Solo control manual, por sus términos | PTAX menos un margen visible, en reales por dólar |
+| `mastercard` | Tasa de Mastercard | [Conversor de Mastercard](https://www.mastercard.com/us/en/personal/get-support/currency-exchange-rate-converter.html) | No obtenida | Ninguna | No: 403 | PTAX menos un margen visible, en reales por dólar |
+
+**Cuidados:**
+
+- **PTAX:** consultar los últimos 10 días y tomar el más reciente. Reemplazar las fechas del enlace en cada consulta: son fijas. La consulta de un domingo devuelve una lista vacía.
+- **DolarAPI:** su `fechaActualizacion` puede ser la hora de refresco, no la del precio. Comparar con ArgentinaDatos: [MEP](https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa) y [CCL](https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui).
+- **ArgentinaDatos:** repite el precio del viernes con fecha de sábado y domingo. Tomar solo días hábiles.
+- **CriptoYa:** rechazar valores viejos o que no sean números. Plus tenía 267 días y Astropay 73.
+- **Pix no tiene un respaldo independiente hallado.** [PixCompare](https://pixcompare.ar/metodologia) toma todas sus tasas de CriptoYa. [comparapix.com.ar](https://comparapix.com.ar/datos) toma casi todas.
+- **MEP y CCL varían según la fuente.** Elegir una sola por valor.
+- **Mastercard no ofrece una vía abierta.** Su [API oficial](https://developer.mastercard.com/currency-conversion-calculator/documentation/llms-full.txt) exige registro como emisor.
+
+**Condiciones de uso:**
+
+| Fuente | Qué permite |
+|---|---|
+| [DolarAPI](https://dolarapi.com/docs/uso.html) y [ArgentinaDatos](https://argentinadatos.com/docs/uso.html) | Copia local y publicación con cita. No nombran el uso comercial. Comparten responsable. |
+| [CriptoYa](https://criptoya.com/terminos-y-condiciones) | Uso comercial con cita y enlace. Prohíbe redistribuir como producto de datos. |
+| [BCB, PTAX](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) | Licencia abierta ODbL |
+| [BCRA](https://www.bcra.gob.ar/aviso-legal/) | Uso informativo con cita. El uso comercial requiere autorización. Falta leer el aviso propio de cada API. |
+| [Banco Nación](https://www.bna.com.ar/Home/TerminosYCondiciones) | Uso personal. Reproducir requiere autorización. |
+| [BYMA](https://www.byma.com.ar/productos/productos-de-datos/market-data) | Prohíbe reproducir sin autorización |
+| [Visa](https://www.visa.com/en-us/legal) | Uso personal y no comercial |
+| Ámbito | No se halló un permiso de reuso. Solo control manual. |
+| ComparaPix | No se halló una página de términos. Su [robots.txt](https://comparapix.ar/robots.txt) admite buscadores y respuestas de IA, y rechaza el entrenamiento de modelos. |
+| BCB, serie 1, y BCE | Términos sin revisar |
+
+### 13.3 Reglas de los proveedores
+
+Frecuencia sugerida: semanal. Una consulta por vez en cada sitio.
+
+**Condiciones de uso conocidas:**
+
+- [MODO](https://www.modo.com.ar/terminos-y-condiciones) prohíbe el uso comercial no autorizado de su sitio y la reproducción sin permiso (11/3/2026).
+- Banco Nación limita la reproducción de su contenido; ver [13.2](#132-tasas).
+- Global66 bloquea en su [robots.txt](https://www.global66.com/robots.txt) a varios lectores de IA, como ClaudeBot y GPTBot.
+
+**Redes y bancos:**
+
+| ID | Dato | Fuente | Valor | Vigencia | Señal de cambio | Lectura simple |
+|---|---|---|---|---|---|---|
+| `modo-terminos` | Moneda, comisión y devolución | [MODO, términos de Pix](https://www.modo.com.ar/terminos-y-condiciones-pix) | Exige cuenta en dólares. Admite pagar desde pesos si el banco lo permite, con compra previa de dólares. Pago irrevocable | 16/7/2026 | "Última actualización" | Parcial: cláusulas en un archivo aparte |
+| `modo-limite` | Límite general | [MODO, ayuda](https://www.modo.com.ar/ayuda/preguntas-frecuentes/Cu%C3%A1l-es-el-l%C3%ADmite-para-pagar-con-MODO-en-Brasil) | ARS 2.500.000 por día; ARS 7.500.000 en los primeros 3 días para usuarios previos | Sin fecha | Texto de la respuesta | Sí |
+| `modo-bancos` | Bancos habilitados | [MODO, ayuda](https://www.modo.com.ar/ayuda/preguntas-frecuentes/Con-qu%C3%A9-bancos-puedo-pagar-en-Brasil) | 10 bancos y BUEPP | Sin fecha | Lista de nombres | Sí |
+| `galicia-pix` | Moneda, costo y requisitos | [Galicia, Pix](https://www.galicia.ar/personas/app-galicia/pagos/pix) ([formato legible](https://www.galicia.ar/personas/app-galicia/pagos/pix.model.json)) | Pesos o dólares; exige caja en dólares; "Sin costos extra" | 16/1/2026 | `lastModifiedDate` | Sí |
+| `galicia-tarifas` | Cajero en el exterior | [Galicia, índice](https://www.galicia.ar/personas/comisiones/comisiones-minorista.model.json), que enlaza el [PDF vigente](https://www.galicia.ar/content/dam/galicia/emails/personas/comisiones-minoristas/Precios_comisiones_individuos_Noviembre2026_111226.pdf) | ARS 7.600 + 0,5% del monto extraído (en el PDF) | 1/11/2026 | Nombre del PDF en el índice y "vigentes desde" | Sí: leer primero el índice y después el PDF |
+| `santander-pix` | Moneda y requisitos | [Santander, ayuda](https://ayuda.santander.com.ar/9J3M7PSZJG-1/article/SMFJQ8IL8N-como-pagar-con-qr-pix-brasil-desde-tu-cuenta-dolares/) | Solo cuenta en dólares | Sin fecha | Texto del artículo | Intermitente |
+| `nacion-tarifas` | Débito en el exterior | [Banco Nación, tarifario](https://www.bna.com.ar/Downloads/ComisionesYCargosConsumo.pdf), desde su [página índice](https://www.bna.com.ar/Home/InformacionAlUsuarioFinanciero) | USD 12 + IVA por transacción monetaria; USD 4 + IVA por no monetaria. No aclara si alcanza a compras | PDF del 5/11/2026 | Fecha del PDF | Sí |
+| `macro-pix` | Moneda y requisitos | [Macro, MODO](https://www.macro.com.ar/operacionessimples/modo) | Cuenta en dólares | Sin fecha | Texto de la sección | Sí |
+| `cuentadni-ayuda` | Límite y devolución | [Cuenta DNI, preguntas](https://www.bancoprovincia.com.ar/cuentadni/contenidos/cdniIndividuosFaq) | Límite compartido con transferencias; monto en la app | Sin fecha | Texto de la sección | Sí |
+| `cuentadni-terminos` | Moneda y comisión | [Banco Provincia, términos](https://www.bancoprovincia.com.ar/CDN/Get/tyc_pagos_internacionales) | Caja en dólares; sin comisión | 18/11/2026 | Fecha al pie | Sí |
+| `santafe-pix` | Límite, costo y términos | [Banco Santa Fe, Pix](https://www.bancosantafe.com.ar/personas/beneficios/modo-pix) | ARS 2.500.000; sin costo adicional | Términos: 27/10/2026 | Enlace al PDF | Sí |
+| `patagonia-pix` | Moneda, tasa y devolución | [Patagonia, términos](https://www.bancopatagonia.com.ar/personas/pix-tyc.php) | Cuenta en dólares; tasa del banco del usuario | Sin fecha | Texto | Sí |
+| `ciudad-pix` | Moneda, Ciudad y BUEPP | [Banco Ciudad, Pix](https://bancociudad.com.ar/institucional/micrositio/Pix) | Cuenta en dólares | 9/6/2026 | `fechaModificacion` | Sí |
+| `supervielle-pix` | Moneda | [Supervielle, MODO](https://www.supervielle.com.ar/personas/servicios-digitales/pagos/modo) | Cuenta en dólares | Sin fecha | Texto | Sí |
+| `hipotecario-pix` | Moneda | [Hipotecario, MODO](https://www.hipotecario.com.ar/modo/) | Cuenta en dólares | 17/9/2026 | `dateModified` | Sí |
+| `sanjuan-pix` | Moneda | [Banco San Juan, Pix](https://www.bancosanjuan.com/personas/beneficios/modo-pix) | Caja de ahorro en dólares; no figura en la lista de MODO | Sin fecha | Texto | Sí |
+| `icbc-pix` | Moneda | [ICBC, MODO](https://www.icbc.com.ar/personas/productos-servicios/canales-servicio/modo) | Cuenta en dólares | Sin fecha | Texto | Intermitente |
+| `bcra-cajeros` | Cajero en el exterior, 54 entidades | [BCRA, comparador](https://www.bcra.gob.ar/api/endpoints/comisiones-cargos.php?category=1) | Nación: USD 14,52 | 30/11/2026 | `fc_informacion` | Sí; solo uso sin fines de lucro |
+
+Credicoop figura solo en la lista de MODO. Banco Santa Fe y Banco San Juan faltan en esa lista, pero publican páginas propias (`santafe-pix` y `sanjuan-pix`).
+
+**Dólares propios y pago de la tarjeta:**
+
+| ID | Dato | Fuente | Valor | Vigencia | Señal de cambio | Lectura simple |
+|---|---|---|---|---|---|---|
+| `nacion-tarjeta-usd` | Pago del resumen en dólares | [Banco Nación, preguntas](https://www.bna.com.ar/Personas/TarjetasDeCredito/PreguntasFrecuentes) | "Stop debit" desde 7 días antes del vencimiento. Para pagar en dólares, hasta las 14:00 de ese día. Otra respuesta de la misma página dice 18:00 | Sin fecha | Texto | Sí |
+| `cocos-dolares` | Ingreso de dólares | [Cocos, ayuda](https://intercom.help/cocoscapital/es/articles/17712884-como-ingreso-dinero-a-mi-cuenta-cocos) | Solo desde una cuenta propia con el mismo CUIT | 22/10/2026 | Fecha visible | Sí; robots.txt ambiguo |
+| `arq-dolares` | Ingreso y conversión de dólares | [ARQ, ayuda](https://www.arqfinance.com/es-AR/help/articles/top-up-my-account-with-us-dollars-from-an-argentine-bank-usd) | Solo desde una cuenta propia; la conversión difiere de 1 a 1. Habilitación gradual | 10/12/2026 | "Actualizado el" | Sí |
+| `lemon-dolares` | Ingreso de dólares | [Lemon, términos](https://legals.lemon.me/terminos-y-condiciones-de-ingresos-y-retiros-de-usd-via-cryptodolar-argentina/) | Solo desde una cuenta argentina propia; acredita dólares digitales o USD | 30/10/2026 | `article:modified_time` | Sí |
+| `prex-dolares` | Ingreso de dólares | [Prex, ayuda](https://www.prexcard.com.ar/centro-de-ayuda/ingresos-y-retiros/ingresar-dinero/ingresa-dinero-a-tu-prex/como-puedo-ingresar-dinero-a-mi-prex) | Desde una cuenta argentina propia en dólares | Sin fecha | Texto | Depende del cliente |
+
+**Billeteras:**
+
+| ID | Dato | Fuente | Valor | Vigencia | Señal de cambio | Lectura simple |
+|---|---|---|---|---|---|---|
+| `cocos-pix` | Moneda y comisión | [Cocos, ayuda](https://intercom.help/cocoscapital/es/articles/17711149-como-pago-con-pix-en-brasil-desde-cocos) | Pesos o dólares; sin comisión | 22/10/2026 | Fecha visible | Sí; robots.txt ambiguo |
+| `cocos-limite` | Límite | [Cocos, ayuda](https://intercom.help/cocoscapital/es/articles/13860838-cual-es-el-limite-diario-para-pagar-con-qr-o-pix) | USD 100 o USD 1.500 en 24 h | 22/10/2026 | Fecha visible | Sí; robots.txt ambiguo |
+| `arq-pix` | Límite, comisión y devolución | [ARQ, ayuda](https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil) | R$5.000 de día y R$1.000 de noche, ampliables a R$10.000; USD 20.000 por mes; 0,3% incluido en la tasa | 15/12/2026 | "Actualizado el" | Sí |
+| `lemon-terminos` | Comisión y devolución | [Lemon, términos](https://legals.lemon.me/terminos-y-condiciones-pagos-con-pix/) | Comisión variable, visible antes de confirmar | 21/5/2026 | `article:modified_time` | Sí |
+| `lemon-limite` | Límite | [Lemon, ayuda](https://help.lemon.me/es/articles/10317293-cuales-son-los-limites); respaldo: [wiki](https://wiki.lemon.me/es-ar/novedades/como-pagar-pix) | R$5 mínimo; R$50.000 por operación | Ayuda: 26/6/2026; wiki: 2/2/2026 | Fecha del artículo; `dateModified` en la wiki | Intermitente en ambas: cada una rechazó alguna prueba |
+| `prex-limite` | Límite | [Prex, ayuda](https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/cuales-son-los-limites-para-pagar-con-pix-desde-pix-brasil) | USD 1.000 por pago; USD 2.000 por día | Sin fecha | Texto | Depende del cliente |
+| `prex-costo` | Comisión | [Prex, ayuda](https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/tiene-costo-usar-pago-pix) | Sin costo | Sin fecha | Texto | Depende del cliente |
+| `brubank-terminos` | Moneda e irreversibilidad | [Brubank, términos](https://help.brubank.com/es/articles/11380154-terminos-y-condiciones) | Caja en dólares; exige estar en Brasil | 31/7/2026 | Fecha del artículo | Sí |
+| `brubank-costo` | Comisión | [Brubank, ayuda](https://help.brubank.com/es/articles/11472672-tiene-costo-usar-brubank-pix-en-brasil) | Sin cargo adicional | 28/5/2025 | Fecha del artículo | Sí |
+| `global66-pix` | Límite y devolución | [Global66, blog](https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/) | El usuario fija el límite en la app | 20/11/2026 | `dateModified` | Sí |
+| `ripio-pix` | Comisión y cancelación | [Ripio, ayuda](https://help-ar.ripio.com/space/HC/1576763400.md) | Sin costo adicional; no se cancela | Sin fecha | Texto | Sí |
+| `p2pme-limite` | Límite y disputas | [P2P.me, límites](https://p2p.me/fees-and-limits) | 300 USDC por orden de venta sin verificación; no aclara si rige para pagos con QR | 19/11/2026 | "Last updated" | Sí |
+| `fiwind-pix` | Moneda, conversión y límite | [Fiwind, ayuda](https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix) | Pesos, dólares o cripto; convierte por USDT; límite en la app | 6/8/2026 | Fecha del artículo | Sí |
+| `fiwind-costo` | Comisión | [Fiwind, pagos](https://www.fiwind.io/pagos) | Sin costos ni comisiones en sus métodos de pago | Sin fecha | Texto | Sí |
+| `satoshi-terminos` | Comisión e irrevocabilidad | [Satoshi Tango, términos](https://www.satoshitango.com/terms/general.pdf) | Usar solo la sección de Fintech S.A.U. | 24/7/2026 | "Última versión" | Sí |
+| `astropay-pix` | Moneda | [Astropay, Pix](https://www.astropay.com/es/promo/pix-en-brasil) | Debita moneda local | Sin fecha | Texto | Sí |
+| `caipi-terminos` | Límite y devolución | [Caipi, términos](https://caipi.app/terminos) | Límite visible antes de operar | 14/12/2026 | `dateModified` | Sí |
+| `personalpay-pix` | Moneda y cancelación | [Personal Pay, Pix](https://www.personal.com.ar/pay/pix) | Pesos; no se cancela | Sin fecha | Texto | Sí; revisar términos |
+| `belo-pix` | Moneda y comisión | [Belo, blog](https://www.belo.app/en-us/blog/pix-en-brasil) | Pesos o cripto; sin cargo extra | 20/4/2026 | Fecha de la nota | Sí |
+| `peanut-pix` | Límite y comisión | [Peanut, Pix](https://peanut.me/qr-payments/brazil) | USD 2.000 por pago; sin comisión de Peanut | Sin fecha | Texto | Sí |
+| `wayni-pix` | Moneda y cuotas | [Wayni, Pix](https://pix.waynimovil.ar/) | Pesos; hasta 3 cuotas | Sin fecha | Archivo de la página | No: requiere navegador |
+| `uala-pix` | Disponibilidad | [Ualá, preguntas](https://www.uala.com.ar/preguntas-frecuentes) | Dice que no ofrece Pix; la prensa dice lo contrario | Sin fecha | Texto de la respuesta | Sí; no publicar sin control |
+
+**Solo con control manual, una vez por mes:**
+
+- [Mercado Pago, términos](https://www.mercadopago.com.ar/ayuda/terminos-y-condiciones_715) y [costo de Pix](https://www.mercadopago.com.ar/ayuda/cuanto-cuesta-pagar-pix_43581): la consulta no devuelve la respuesta.
+- [Binance, límites](https://www.binance.com/en/support/faq/detail/93ec47a8aac84cfe8d8fe9cbef214671): devuelve una página vacía.
+- [Belo, términos de Pix](https://help.belo.app/en/articles/8808912-particular-terms-and-conditions-paymets-with-pix): bloqueada.
+- Takenos, Vesseo y Wallbit: sus centros de ayuda devolvieron 403.
+- Decrypto, Plus y Saldo: no se halló una página propia con reglas de Pix.
+
+### 13.4 Normas
+
+Frecuencia sugerida: semanal. Para cada norma, vigilar la página que muestra sus cambios.
+
+| ID | Tema | Texto vigente | Página para vigilar | Estado | Señal de cambio |
+|---|---|---|---|---|---|
+| `ar-rg5617` | Percepción del 30% | [ARCA, RG 5617/2024](https://biblioteca.afip.gob.ar/dcp/REAG09005617_2024_12_18) | [Normas que la modifican](https://www.argentina.gob.ar/normativa/nacional/norma-407430/normas-modifican) | 2 reformas; última, 16/4/2025 | El contador deja de ser 2 |
+| `ar-devolucion` | Devolución del 30% | [ARCA, solicitud](https://www.arca.gob.ar/regimen-devolucion-percepciones/devolucion/solicitud.asp) | La misma | Desde el 1 de enero siguiente | Texto de la sección |
+| `ar-cambios` | Exterior y Cambios | [BCRA, texto ordenado](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-excbio.pdf) | La misma | Al 26/11/2026; A 8512 | Fecha de portada |
+| `ar-psp` | Billeteras y cripto | [BCRA, texto ordenado](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-psp.pdf) | La misma | Al 4/12/2026; A 8518 | Fecha de portada y punto 4.6 |
+| `ar-bancos-cripto` | Bancos y cripto | [BCRA, servicios complementarios](https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-servco.pdf) | La misma | Al 29/9/2026; A 8486 | Fecha de portada y punto 1.1 |
+| `ar-psav` | Referidos a proveedores cripto | [Normas CNV, Título XIV](https://www.argentina.gob.ar/normativa/recurso/219405/texact-TituloXIV-CapIII/htm) | La misma; como control, [cambios a la RG 622](https://www.argentina.gob.ar/normativa/nacional/norma-219405/normas-modifican) | RG 1172/2026, desde el 16/10/2026; 488 normas en la lista de control | Nota «Capítulo sustituido por» y texto de los artículos 33 a 36 |
+| `ar-psav-registro` | Proveedores cripto inscriptos | [CNV, planilla del registro](https://www.cnv.gov.ar/SitioWeb/Reportes/ListadoRegistrosPsav) | La misma | 83 empresas | Filas; fallar si hay 0 |
+| `ar-publicidad` | Lealtad comercial | [Decreto 274/2019](https://www.argentina.gob.ar/normativa/nacional/norma-322236/texto) | [Normas que lo modifican](https://www.argentina.gob.ar/normativa/nacional/norma-322236/normas-modifican) | 33 normas; última, 18/12/2026 | Contador |
+| `ar-consumo` | Defensa del consumidor | [Ley 24.240](https://www.argentina.gob.ar/normativa/nacional/ley-24240-638/actualizacion) | [Normas que la modifican](https://www.argentina.gob.ar/normativa/nacional/ley-24240-638/normas-modifican) | 277 normas; última, 21/12/2026 | Contador |
+| `ar-datos` | Datos personales | [Ley 25.326](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion) | [Normas que la modifican](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/normas-modifican) | 146 normas; última, 21/12/2026 | Contador |
+| `ar-marcas` | Marcas con "PIX" | [Ley 22.362](https://www.argentina.gob.ar/normativa/nacional/ley-22362-18803/actualizacion) | [INPI, buscador](https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda/?Cod_Funcion=NQA0ADEA), a mano | 21 actas en clase 36 | Total, estado y vencimiento |
+| `br-pix` | Reglamento de Pix y MED | [BCB, Resolución 1](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=1) | La misma | Versión 43 | `VersaoNormativo` |
+| `br-efx` | Pagos internacionales y cripto | [BCB, Resolución 277](https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=277) | La misma; incluye las resoluciones 521 y 561 | Versión 10 | `VersaoNormativo` |
+| `br-med` | Guía del MED | [BCB, guía](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf) | La misma | Versión 4.4 | Versión del encabezado |
+| `br-marca` | Marca Pix | [BCB, manual](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf) | La misma | Versión 1.6, 14/5/2025 | Versión de la portada |
+| `br-iof` | IOF | [Cámara de Diputados, Decreto 6.306](https://www2.camara.leg.br/legin/fed/decret/2007/decreto-6306-14-dezembro-2007-566561-normaatualizada-pe.pdf) | La misma; a mano, la causa ADC 96 del Supremo Tribunal Federal | 0,38%; artículo 15-B, inciso XXV, según el Decreto 12.499/2025 | Texto del inciso XXV y sus notas «Vide» |
+| `br-nuevas` | Normas nuevas del BCB | [BCB, buscador](https://www.bcb.gov.br/api/search/app/normativos/buscanormativos?querytext=ContentType:normativo%20AND%20contentSource:normativos%20AND%20Pix&rowlimit=30&startrow=0&sortlist=Data1OWSDATE:descending) | La misma | 317 resultados para "Pix" | Identificador nuevo |
+
+- El Boletín Oficial argentino rechaza el acceso automático. Usar las páginas de argentina.gob.ar.
+- InfoLEG rechazó una consulta simple. argentina.gob.ar publica los mismos textos con licencia CC BY 4.0.
+- El BCB devuelve 200 y una lista vacía si la norma no existe.
+- La lista de la Ley 24.240 empieza con seis normas de 1994 a 1996. La más reciente está en la fila 7.
+- El PDF de `ar-psp` corta "activos" con un guion. Unir las líneas antes de buscar "activos digitales".
+
+### 13.5 Demanda
+
+Frecuencia sugerida: mensual.
+
+| ID | Dato | Fuente | Último valor | Señal de cambio | Lectura simple |
+|---|---|---|---|---|---|
+| `llegadas-brasil` | Llegadas mensuales de argentinos | [Ministerio de Turismo de Brasil, datos abiertos](https://dados.turismo.gov.br/api/3/action/package_show?id=chegada-de-turistas-internacionais) | 146.034 (noviembre de 2026) | `metadata_modified` | Sí, en dos pasos. La API da el enlace al CSV, que cambia cada mes; el total se suma ahí. Pausa de 10 segundos. Licencia ODbL |
+| `salidas-argentina` | Salidas de argentinos por destino | [INDEC, turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55) | Brasil: 145.600 (noviembre de 2026) | Informe nuevo; próximo, 26/1/2027 | Sí, en PDF |
+| `gasto-viaje` | Noches y gasto por día en Brasil, trimestral | [INDEC, turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55) | 9,4 noches; USD 96,7 por día (3.º trimestre de 2026) | Informe trimestral nuevo; próximo, 26/1/2027 | Sí, en PDF |
+| `usuarios-pix` | Usuarios de Pix en Brasil | [BCB, datos abiertos](https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/PixUsuariosCadastradosDICT?$format=json) | 188,4 millones (30/11/2026) | `DataGraficosPix`; tomar la fecha mayor, porque la lista llega sin orden | Sí |
+| `trafico-comparapix` | Visitantes de ComparaPix [I] | [ComparaPix, métricas](https://api.comparapix.ar/api/v1/analytics/traffic) | 84.440 (noviembre de 2026) | Último mes completo del bloque `monthly`; `cached_at` solo indica el refresco | Sí |
+
+Los portales de Embratur bloquean el acceso automático.
+
+### 13.6 Fuentes con interés comercial
 
 - kamiPay vende infraestructura de Pix.
 - ComparaPix.ar, comparapix.com.ar y PixCompare.ar ganan con referidos o publicidad.
 - Cocos, Takenos, Prex, Belo, Lemon, MODO y Mercado Pago informan sus propios datos.
+- CriptoYa es un servicio privado con reglas propias de uso. Sus enlaces y banners pueden incluir referidos de los proveedores que cotiza.
+- COELSA informa el volumen de su propio canal.
 - El ranking de El Economista incluye un enlace de descarga de Cocos. No se confirmó un acuerdo.
 
-### No consultadas o inaccesibles
+### 13.7 Fuentes sin consultar
 
-- Reformas de la RG 5617 posteriores a la RG 5672/2025 y la RG 5677/2025. El enlace citado ya muestra el artículo 1 según la RG 5672/2025.
-- Comunicación A 7506 del BCRA y Decreto brasileño 6.306/2007.
 - Google Trends y costos por clic.
-- Calculadoras de cambio de Visa y Mastercard.
 - Reddit, Facebook y TripAdvisor.
-- Registro de marcas de Argentina (INPI).
-- Términos de Pix de Mercado Pago, Lemon, Belo, Brubank y Prex.
+- Términos de reuso de ARCA, CNV, INDEC y la mayoría de los proveedores.
+- API del índice CCL de [A3 Mercados](https://a3mercados.com.ar/info-de-mercado/indices), otra fuente primaria. A3 dice que sus datos se pueden reutilizar. La página no muestra el valor y la API parece exigir una cuenta. Su robots.txt excluye la ruta del manual, que quedó sin leer.
 
 ---
 
@@ -884,8 +1088,8 @@ Los enlaces de cada dato están junto al dato. Esta lista reúne las principales
 | Referencia de tasa | Dólar MEP | Dólar CCL |
 | Dólar oficial | Acceso restringido | Acceso sin tope con débito en cuenta |
 | Cargo a la tarjeta | Retención que afecta a los bancos | Percepción del 30% si se paga en pesos |
-| Bancos | Bloqueados | Al menos 9 activos |
-| MED | 80 minutos; cubre errores | 80 días; no cubre errores |
+| Bancos | Bloqueados | Al menos 14 activos |
+| MED | 80 minutos; cubre errores | 80 días; no cubre errores del usuario |
 | Golpe da maquininha | Desvía el pago | Altera el monto |
 | Drex | Lanzamiento en 2026 | Plataforma apagada en noviembre de 2025 |
 | Riel cripto | Riesgo en Argentina | Restricción vigente en Brasil |
@@ -956,7 +1160,7 @@ La versión anterior los consideraba necesarios. No hay datos de volumen para ni
 | Caso | Estado |
 |---|---|
 | Pago anticipado de alojamiento | El más prometedor: 1 de cada 4 usuarios usó Pix antes de viajar. [I] Los términos de MODO en Banco Santa Fe no lo permiten; otros bancos pueden diferir. |
-| Comercio electrónico brasileño | Probar una compra real. Puede exigir CPF. |
+| Comercio electrónico brasileño | Sin verificar. Puede exigir CPF. [S] |
 | Estudiantes, nómades, pymes, remesas | Sin datos |
 
 ### Cuenta y clave Pix propias
