@@ -1,15 +1,13 @@
 ---
-import { formatDate, savingsRanges } from '../lib/format';
 import type { WalletMeta } from '../lib/wallets';
 
 interface Props {
   meta: WalletMeta;
 }
 const { meta } = Astro.props;
-const { usdCard, pesosPix } = savingsRanges(meta.macro_summary_es);
-const short = ([low, high]: [number, number]) => `${low}–${high}%`;
-const long = ([low, high]: [number, number]) => `entre ${low}% y ${high}%`;
-const verified = formatDate(meta.last_verified);
+// Extra cost of PIX from pesos (usdCard) and of the card paid in pesos (pesosPix).
+const usdCard = '6–10%';
+const pesosPix = '15–18%';
 const month = new Date(`${meta.last_verified}T00:00:00Z`).toLocaleDateString('es-AR', {
   month: 'long',
   year: 'numeric',
@@ -33,7 +31,7 @@ const questions = [
       ['desc', 'Sí, 5% o más'],
       ['nodesc', 'No (o menos del 5%)'],
     ],
-    help: 'Si no sabés, preguntale al que atiende antes de pagar.',
+    help: 'Si no sabés, preguntá antes de pagar.',
   },
   {
     id: 'q3',
@@ -45,49 +43,59 @@ const questions = [
   },
 ];
 
+const counter = { href: '/en-la-caja', label: 'Mirá cómo pagar en la caja' };
 const verdicts = [
   {
     rec: 'usd',
-    title: 'Te conviene: tarjeta de crédito, pagando el resumen con tus dólares.',
-    fig: short(usdCard),
-    figLabel: 'más barato que PIX desde pesos',
-    body: `Hoy suele salir ${long(usdCard)} más barato que pagar con PIX desde pesos.`,
+    title: 'Tarjeta de crédito, pagando el resumen en dólares.',
+    fig: usdCard,
+    figLabel: 'más barata que PIX en pesos',
     stopDebit: true,
-    note: '¿Usás tarjeta de débito en dólares? Fijate que tengas saldo suficiente. Si no alcanza, puede rebotar o cobrarte en pesos con el 30% extra.',
+    note: '¿Usás débito en dólares? Asegurate de tener saldo o puede cobrar en pesos con el 30% extra.',
+    cta: { href: '/antes-de-viajar', label: 'Mirá el checklist antes de viajar' },
   },
   {
     rec: 'pix',
-    title: 'Te conviene: PIX.',
-    body: 'Con un descuento de 5% o más, PIX suele ganarle a la tarjeta, aunque tengas dólares. Podés pagarlo desde una billetera con dólares o con pesos.',
-    note: 'Si el gasto es grande, mirá tu límite diario en la app antes de confirmar.',
+    title: 'PIX, desde dólares o pesos.',
+    fig: '5%+',
+    figLabel: 'el descuento compensa la brecha',
+    body: 'Con 5% o más de descuento en el comercio, PIX le gana a la tarjeta aunque tengas dólares.',
+    note: 'Revisá tu límite diario en la app antes de confirmar.',
+    bigOnly: true,
+    cta: counter,
   },
   {
     rec: 'pix',
-    title: 'Te conviene: PIX desde tu billetera en pesos.',
-    fig: short(pesosPix),
-    figLabel: 'más barato que la tarjeta en pesos',
-    body: `Suele salir ${long(pesosPix)} más barato que pagar con tarjeta en pesos, porque a la tarjeta pagada en pesos se le suma el 30% de impuestos adelantados.`,
-    note: 'Escaneá el QR y, antes de confirmar, mirá el monto en reales y el nombre del comercio.',
+    title: 'PIX desde tu billetera en pesos.',
+    fig: pesosPix,
+    figLabel: 'más barato que tarjeta en pesos',
+    body: 'Evitás el 30% de impuestos adelantados que se suma cuando pagás el resumen de la tarjeta en pesos.',
+    note: 'Antes de confirmar, mirá el monto en reales y el nombre del comercio.',
+    cta: counter,
   },
   {
     rec: 'pix',
-    title: 'Te conviene: PIX desde tu billetera en pesos, pero antes mirá tu límite diario.',
-    fig: short(pesosPix),
-    figLabel: 'de ahorro frente a la tarjeta en pesos',
-    body: `PIX te ahorra ${long(pesosPix)} frente a la tarjeta pagada en pesos. El problema es el límite: algunas cuentas nuevas arrancan con unos USD 100 por día.`,
-    note: 'Si no te alcanza, usá tu segunda billetera o preguntale a tu billetera si podés ampliar el límite antes de viajar.',
+    title: 'PIX en pesos, chequeando tu límite antes.',
+    fig: pesosPix,
+    figLabel: 'más barato que tarjeta en pesos',
+    body: 'Algunas cuentas nuevas arrancan en unos USD 100 por día. Tené una segunda billetera lista o pedí ampliar el tope antes de viajar.',
+    cta: counter,
   },
   {
     rec: 'pix',
-    title: 'Usá PIX. Es lo más simple.',
-    body: 'Escaneás el QR, confirmás y listo: no tenés que pensar en el resumen de la tarjeta.',
-    note: 'Si el gasto es grande, mirá tu límite en la app antes de pagar. Y si tenés dólares propios, sabé que pagar la tarjeta con esos dólares suele salir un poco más barato.',
+    title: 'PIX. Es lo más simple.',
+    fig: 'QR',
+    figLabel: 'escaneás y listo',
+    body: 'Pagás en el momento y te olvidás del resumen de la tarjeta.',
+    note: 'Revisá tu límite diario en la app antes de pagar.',
+    bigOnly: true,
+    cta: counter,
   },
 ];
 
 const bars = [
   { k: 'usd', name: 'Tarjeta en dólares (pagando con tus dólares)' },
-  { k: 'pix', name: 'PIX desde pesos', extra: `+${short(usdCard)}` },
+  { k: 'pix', name: 'PIX desde pesos', extra: `+${usdCard}` },
   { k: 'tarj', name: 'Tarjeta en pesos (+30% de impuestos)', extra: '+25–30%' },
 ];
 ---
@@ -95,7 +103,7 @@ const bars = [
 <div class="console" id="helper" data-state="ask" role="region" aria-labelledby="helper-title">
   <div class="c-q">
     <div class="q-head">
-      <h2 id="helper-title">¿Cómo te conviene pagar?</h2>
+      <h2 id="helper-title">Elegí tu caso</h2>
       <p class="stepper">
         <span data-counter>Paso 1 de 3</span>
         <span class="segs" aria-hidden="true"><i data-seg class="now"></i><i data-seg></i><i data-seg></i></span>
@@ -141,28 +149,19 @@ const bars = [
 
   <div class="c-v verdict" data-verdict aria-live="polite">
     <div data-wait>
-      <p class="v-wait-t">En dos líneas, antes de tocar:</p>
-      <p class="v-wait-p">Con dólares propios suele convenir la tarjeta. Con pesos, PIX ahorra <strong>{short(pesosPix)}</strong>. Elegí tu situación para ver tu caso.</p>
+      <p class="v-wait-p">Elegí tu situación a la izquierda para ver qué te conviene.</p>
     </div>
     {verdicts.map((v, i) => (
       <div data-outcome={i + 1} data-rec={v.rec} hidden>
         <h3 class="v-title" tabindex="-1">{v.title}</h3>
-        {v.fig && <p class="v-fig"><span class="v-num">{v.fig}</span><span class="v-lab">{v.figLabel}</span></p>}
-        <p class="v-body">{v.body}</p>
-        {v.stopDebit && (
-          <Fragment>
-            <p class="v-lt">Antes de viajar:</p>
-            <ul class="v-list">
-              <li>Pedí el <em>stop debit</em>. Es avisarle al banco que no te descuente solo el resumen de la tarjeta desde tu cuenta en pesos.</li>
-              <li>Cuando llegue el resumen, pagalo con tus dólares antes del vencimiento.</li>
-            </ul>
-          </Fragment>
-        )}
-        <p class="v-note">{v.note}</p>
-        <p class="v-foot">
-          <span>Verificado: <span class="mono">{verified}</span></span>
-          <a href="/en-la-caja">Mirá cómo pagar en la caja</a>
+        <p class="v-fig"><span class="v-num">{v.fig}</span><span class="v-lab">{v.figLabel}</span></p>
+        <p class="v-body">
+          {v.stopDebit ? (
+            <Fragment>Pedí el <em>stop debit</em> para que el banco no te cobre solo en pesos, y pagá el resumen en dólares antes del vencimiento.</Fragment>
+          ) : v.body}
         </p>
+        {v.note && <p class="v-note" data-big={v.bigOnly}>{v.note}</p>}
+        <p class="v-foot"><a href={v.cta.href}>{v.cta.label}</a></p>
       </div>
     ))}
   </div>
@@ -186,7 +185,6 @@ const bars = [
         </li>
       ))}
     </ul>
-    <p class="cmp-note" data-cnote="default">Cada barra muestra cuánto pagás de más respecto de la opción más barata, la tarjeta en dólares. Son rangos aproximados con datos de {month}, no precios exactos.</p>
-    <p class="cmp-note" data-cnote="discount" hidden>Este cuadro no incluye el descuento del local. Con 5% o más de descuento, PIX suele ganarle a la tarjeta.</p>
+    <p class="cmp-note">Rangos aproximados de {month} frente a la tarjeta en dólares. No incluyen descuentos del comercio.</p>
   </div>
 </div>

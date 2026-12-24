@@ -43,6 +43,27 @@ test('has the 3 jump cards, 5 verdicts and the locked lede', () => {
   assert.match(html, /<p class="lede"[^>]*>Pagás con QR desde tu billetera argentina, pero no siempre es lo más barato\.<\/p>/);
 });
 
+test('shows the tightened copy', () => {
+  const html = read('index.html');
+  for (const copy of [
+    'Elegí tu caso',
+    'Elegí tu situación a la izquierda para ver qué te conviene.',
+    'Tarjeta de crédito, pagando el resumen en dólares.',
+    'PIX, desde dólares o pesos.',
+    'PIX desde tu billetera en pesos.',
+    'PIX en pesos, chequeando tu límite antes.',
+    'PIX. Es lo más simple.',
+    '6–10%',
+    '15–18%',
+    'frente a la tarjeta en dólares. No incluyen descuentos del comercio.',
+    'El orden cambia durante el día, así que las agrupamos por moneda.',
+    'no está confirmado. La prensa dice que funciona',
+  ]) assert.ok(html.includes(copy), copy);
+  assert.doesNotMatch(html, /En dos líneas|class="macro"|class="w-grp"/);
+  assert.equal((html.match(/Verificado:/g) ?? []).length, 2, 'summary and wallets only');
+  assert.equal((html.match(/\sdata-big\b/g) ?? []).length, 2, 'limit notes for big purchases');
+});
+
 test('built CSS hides screen-reader-only text', () => {
   assert.match(read('index.html'), /class="sr-only"/);
   const css = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.css')).map(read).join('');
