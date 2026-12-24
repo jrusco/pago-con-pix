@@ -1,5 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Figures from '../components/Figures.astro';
+import Helper from '../components/Helper.astro';
+import data from '../data/wallets.json';
+import { formatDate } from '../lib/format';
+import { parseWalletFile, type FundingCurrency } from '../lib/wallets';
+import '../styles/home.css';
+
+const { meta, wallets } = parseWalletFile(data);
+const verified = formatDate(meta.last_verified);
+
+// Ualá is unconfirmed, so it shows as a note below the groups, not as a row.
+const listed = wallets.filter((w) => w.name !== 'Ualá');
+const groups: { currency: FundingCurrency; title: string; intro: string }[] = [
+  {
+    currency: 'ars',
+    title: 'Desde pesos',
+    intro: 'Pagás con los pesos que tenés en la billetera. Es la forma más común y la más simple si no tenés dólares.',
+  },
+  {
+    currency: 'usd',
+    title: 'Desde tus dólares',
+    intro: 'Pagás con dólares que ya tenés. Suele salir parecido a pagar la tarjeta con dólares, pero depende de la billetera: entre las que pagan desde dólares hay diferencias grandes.',
+  },
+  {
+    currency: 'bank',
+    title: 'Bancos y MODO',
+    intro: 'Muchos bancos argentinos te dejan pagar PIX desde su app o desde MODO, la app de pagos de los bancos. Casi siempre necesitás una caja de ahorro en dólares con saldo.',
+  },
+];
+// Alphabetical order, so no wallet looks ranked.
+const inGroup = (currency: FundingCurrency) =>
+  listed.filter((w) => w.funding_currency === currency).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+const guides = [
+  {
+    href: '/antes-de-viajar',
+    title: 'Antes de viajar',
+    text: 'Checklist de 5 minutos: qué instalar, qué verificar y qué revisar antes de subirte al avión.',
+  },
+  {
+    href: '/en-la-caja',
+    title: 'En la caja',
+    text: 'Cómo pagar con el QR, qué te pueden preguntar en portugués y qué mirar antes de confirmar.',
+  },
+  {
+    href: '/cuidado-estafas',
+    title: 'Estafas y problemas',
+    text: 'Las estafas más comunes, qué hacer si se bloquea tu cuenta y por qué un PIX no se puede deshacer.',
+  },
+];
 ---
 
 <BaseLayout
@@ -8,10 +58,95 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   ogTitle="¿Cómo te conviene pagar en Brasil?"
   ogDescription="En 3 toques sabés si te conviene PIX o tarjeta. Guía simple para argentinos, sin vueltas."
 >
-  <div class="hero">
+  <section class="hero home-hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <h1>¿Cómo te conviene pagar en Brasil?</h1>
+      <h1 id="hero-title">¿Cómo te conviene pagar en Brasil?</h1>
       <p class="lede">Pagás con QR desde tu billetera argentina, pero no siempre es lo más barato.</p>
+      <Helper meta={meta} />
     </div>
-  </div>
+  </section>
+
+  <section class="sec" id="resumen" aria-labelledby="resumen-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="resumen-title">Resumen rápido</h2></div>
+      <div class="table-card">
+        <table class="sum">
+          <thead><tr><th scope="col">Tu situación</th><th scope="col">Qué te conviene</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tenés dólares propios</th><td>Tarjeta de crédito, pagando el resumen con tus dólares. Si el local te hace 5% o más de descuento por PIX, usá PIX.</td></tr>
+            <tr><th scope="row">Solo tenés pesos</th><td>PIX desde tu billetera en pesos. Si el gasto es grande, mirá antes tu límite diario.</td></tr>
+            <tr><th scope="row">No querés complicarte</th><td>PIX. Es lo más simple. Si el gasto es grande, mirá tu límite en la app.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="macro">{meta.macro_summary_es}</p>
+      <p class="verif">Verificado: <span class="mono">{verified}</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="billeteras" aria-labelledby="bill-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="bill-title">Billeteras para pagar con PIX</h2>
+        <p>No hay una billetera que sea siempre la más barata: el orden cambia durante el día. Por eso las agrupamos según la plata con la que pagás. Elegí la que ya usás y fijate sus detalles.</p>
+      </div>
+      <p class="limits"><strong>Sobre los límites.</strong> {meta.limit_disclaimer_es}</p>
+
+      <div class="wgroups">
+        {groups.map(({ currency, title, intro }) => (
+          <div class="wgroup">
+            <div class="wg-head">
+              <h3>{title}</h3>
+              <p>{intro}</p>
+            </div>
+            <ul class="wlist">
+              {inGroup(currency).map((wallet) => (
+                <li class="wrow">
+                  <div class="w-name"><h4>{wallet.name}</h4><span class="w-grp">{title}</span></div>
+                  <div class="w-cell">
+                    <span class="w-k">Límite de referencia</span>
+                    <p><Figures text={wallet.limit_reference} /></p>
+                  </div>
+                  <div class="w-cell">
+                    <span class="w-k">Ojo con esto</span>
+                    <ul class="w-gotchas">
+                      {wallet.gotchas.map((gotcha) => <li><Figures text={gotcha} /></li>)}
+                    </ul>
+                  </div>
+                  {wallet.support_url && (
+                    <a class="w-link" href={wallet.support_url} rel="noopener noreferrer">
+                      Ayuda oficial<span class="sr-only"> de {wallet.name.replace(/ \(.*\)/, '')}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="uala">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.5" fill="currentColor"></circle></svg>
+        </span>
+        <p><strong>Ualá:</strong> no está confirmado. La prensa dice que paga con PIX, pero sus preguntas frecuentes todavía dicen que no. Fijate en tu app antes de contar con ella.</p>
+      </div>
+      <p class="verif">Verificado: <span class="mono">{verified}</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="segui" aria-labelledby="segui-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="segui-title">Seguí por acá</h2></div>
+      <ul class="guides">
+        {guides.map(({ href, title, text }) => (
+          <li><a class="guide" href={href}><h3>{title}</h3><p>{text}</p><span class="go">Ver la guía</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/helper-client';
+</script>
