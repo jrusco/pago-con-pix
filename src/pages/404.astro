@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GUIDES } from '../lib/guides';
+---
+
+<BaseLayout title="Página no encontrada | Pago con PIX" description="No encontramos esta página. Volvé al inicio o entrá a una de las guías." noindex>
+  <div class="hero">
+    <div class="wrap">
+      <h1>No encontramos esta página</h1>
+      <p class="lede">Volvé al inicio o entrá a una de las guías.</p>
+      <ul class="page-links">
+        <li><a href="/">Ir al inicio</a></li>
+        {GUIDES.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "last_verified": "2026-12-24",
+    "macro_summary_es": "Con datos de diciembre de 2026: si tenés dólares propios, pagar con tarjeta de crédito y pagar el resumen con esos dólares suele salir entre 6% y 10% más barato que pagar con PIX desde pesos. Si solo tenés pesos, PIX te sale entre 15% y 18% más barato que pagar la tarjeta en pesos, porque a la tarjeta pagada en pesos se le suma el 30% de impuestos adelantados. Si el local te hace 5% o más de descuento por pagar con PIX, PIX puede convenirte igual aunque tengas dólares.",
+    "limit_disclaimer_es": "Los límites que ves acá son de referencia y pueden cambiar. Cada billetera puede darte un límite distinto según tu cuenta. Antes de viajar, fijate tu límite real adentro de la app."
+  },
+  "wallets": [
+    {
+      "name": "Cocos",
+      "funding_currency": "ars",
+      "limit_reference": "Al principio, hasta unos USD 100 cada 24 horas. Con Google Authenticator activado sube hasta unos USD 1.500, y se puede pedir más. Ese límite se comparte con los pagos con QR en Argentina. Referencia, no garantía: mirá el tuyo en la app.",
+      "gotchas": [
+        "Si recién empezás, el límite de USD 100 por día puede no alcanzarte para pagar un hotel o una excursión.",
+        "Activá Google Authenticator antes de viajar si querés un límite más alto.",
+        "Acepta pesos o dólares. Desde dólares, en diciembre de 2026 salía peor que otras billeteras en dólares."
+      ],
+      "support_url": "https://intercom.help/cocoscapital/es/articles/17711149-como-pago-con-pix-en-brasil-desde-cocos",
+      "official_source_url": "https://intercom.help/cocoscapital/es/articles/13860838-cual-es-el-limite-diario-para-pagar-con-qr-o-pix",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Belo",
+      "funding_currency": "ars",
+      "limit_reference": "Belo no publica un límite de PIX. Mirá el tuyo en la app antes de viajar.",
+      "gotchas": [
+        "Paga desde pesos o desde cripto (dólares digitales).",
+        "No cobra un cargo aparte: el costo está en el precio del real que te muestra.",
+        "En reseñas de la app aparecen quejas de cuentas bloqueadas en pleno viaje. Verificá tu identidad antes de salir."
+      ],
+      "support_url": "https://help.belo.app/en/articles/8808912-particular-terms-and-conditions-paymets-with-pix",
+      "official_source_url": "https://www.belo.app/en-us/blog/pix-en-brasil",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Lemon",
+      "funding_currency": "ars",
+      "limit_reference": "Su ayuda dice hasta R$ 50.000 por pago (mínimo R$ 5), pero su blog dice R$ 100.000. Como se contradicen, tomalo solo como referencia y mirá tu límite en la app.",
+      "gotchas": [
+        "Sus propias páginas no coinciden en el límite: R$ 50.000 o R$ 100.000 por pago.",
+        "Puede cobrar una comisión que cambia según el pago. La ves antes de confirmar.",
+        "Acepta dólares desde una cuenta argentina a tu nombre."
+      ],
+      "support_url": "https://help.lemon.me/es/articles/10317293-cuales-son-los-limites",
+      "official_source_url": "https://help.lemon.me/es/articles/10317293-cuales-son-los-limites",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Mercado Pago",
+      "funding_currency": "ars",
+      "limit_reference": "Mercado Pago no publica un límite de PIX que hayamos podido leer. Mirá el tuyo en la app antes de viajar.",
+      "gotchas": [
+        "No cobra una comisión aparte: el costo está en el precio del real que te muestra.",
+        "Su ayuda no se pudo leer para confirmar reglas y límites. Revisá las condiciones en la app."
+      ],
+      "support_url": "https://www.mercadopago.com.ar/ayuda/cuanto-cuesta-pagar-pix_43581",
+      "official_source_url": "https://www.mercadopago.com.ar/ayuda/cuanto-cuesta-pagar-pix_43581",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Prex",
+      "funding_currency": "ars",
+      "limit_reference": "Hasta USD 1.000 por pago y USD 2.000 por día. El pago mínimo es de R$ 1. Referencia, no garantía: mirá el tuyo en la app.",
+      "gotchas": [
+        "Puede pagar desde pesos o desde dólares.",
+        "No cobra por pagar con PIX, según su ayuda.",
+        "Si pagaste y el comercio dice que no le llegó, Prex no devuelve el pago por motivos que no sean de su sistema. Guardá el comprobante."
+      ],
+      "support_url": "https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/que-hago-si-mi-pago-fue-exitoso-pero-la-persona-del-comercio-no-lo-recibio",
+      "official_source_url": "https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/cuales-son-los-limites-para-pagar-con-pix-desde-pix-brasil",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Fiwind",
+      "funding_currency": "ars",
+      "limit_reference": "No publica un monto. Los pagos con PIX usan el límite mensual de tu cuenta, que ves en la app.",
+      "gotchas": [
+        "Puede pagar desde pesos, dólares o cripto.",
+        "Dice que no cobra comisiones por sus pagos.",
+        "Su página de ayuda es de agosto de 2026, anterior a un cambio de reglas en Brasil de octubre. Confirmá las condiciones en la app."
+      ],
+      "support_url": "https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix",
+      "official_source_url": "https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "ARQ (ex DolarApp)",
+      "funding_currency": "usd",
+      "limit_reference": "Hasta R$ 5.000 de día y R$ 1.000 de noche. Se puede ampliar hasta R$ 10.000. Además, hasta USD 20.000 por mes. Referencia, no garantía: mirá el tuyo en la app.",
+      "gotchas": [
+        "De noche el límite baja a R$ 1.000. Si pagás una cena o el hotel tarde, puede no alcanzarte.",
+        "Cobra 0,3%, ya incluido en el precio que te muestra.",
+        "Si pasás dólares desde tu banco, tienen que salir de una cuenta a tu nombre, y la conversión no es uno a uno. Esa función se está habilitando de a poco."
+      ],
+      "support_url": "https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil",
+      "official_source_url": "https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Global66",
+      "funding_currency": "usd",
+      "limit_reference": "No publica un monto: el límite lo fijás vos en la app. Revisalo antes de viajar.",
+      "gotchas": [
+        "En diciembre de 2026, pagar PIX desde dólares en Global66 salía bastante más caro que en otras billeteras en dólares.",
+        "Si el comercio te devuelve un pago, se acredita en el momento."
+      ],
+      "support_url": "https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/",
+      "official_source_url": "https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Binance",
+      "funding_currency": "usd",
+      "limit_reference": "Para argentinos: hasta 2.000 USDT por pago, 2.500 por día y 7.000 por mes. USDT es un dólar digital. Referencia, no garantía: mirá el tuyo en la app.",
+      "gotchas": [
+        "Paga el QR de PIX desde cripto (dólares digitales), no desde pesos.",
+        "No confirmamos un camino directo para pagar desde dólares del banco."
+      ],
+      "support_url": "https://www.binance.com/en/support/faq/detail/93ec47a8aac84cfe8d8fe9cbef214671",
+      "official_source_url": "https://www.binance.com/en/support/faq/detail/93ec47a8aac84cfe8d8fe9cbef214671",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "MODO (bancos argentinos)",
+      "funding_currency": "bank",
+      "limit_reference": "MODO publica un límite de $ 2.500.000, pero su ayuda dice que es por día y su blog que es por pago. Si ya usabas MODO, en los primeros 3 días el total puede llegar a $ 7.500.000. Cada banco puede tener otras reglas: mirá tu límite en la app.",
+      "gotchas": [
+        "Casi siempre necesitás una caja de ahorro en dólares con saldo. Algunos bancos te dejan pagar desde pesos, comprando antes los dólares.",
+        "Funciona a través de bancos como Galicia, Macro, Nación, Santander, Ciudad (también con BUEPP), Credicoop, Supervielle, Patagonia e ICBC. Nación, solo desde la app de MODO.",
+        "El pago no se puede deshacer. Si hay un problema, el reclamo va al comercio, no al banco."
+      ],
+      "support_url": "https://www.modo.com.ar/ayuda/preguntas-frecuentes/Cu%C3%A1l-es-el-l%C3%ADmite-para-pagar-con-MODO-en-Brasil",
+      "official_source_url": "https://www.modo.com.ar/terminos-y-condiciones-pix",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Brubank",
+      "funding_currency": "bank",
+      "limit_reference": "Brubank no publica un límite de PIX en las páginas que revisamos. Mirá el tuyo en la app.",
+      "gotchas": [
+        "Solo funciona si estás físicamente en Brasil.",
+        "Paga desde tu caja de ahorro en dólares.",
+        "No cobra un cargo adicional, y el pago confirmado no se puede deshacer."
+      ],
+      "support_url": "https://help.brubank.com/es/articles/11472118-que-moneda-se-usa-en-los-pagos-con-pix-necesito-reales",
+      "official_source_url": "https://help.brubank.com/es/articles/11380154-terminos-y-condiciones",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "name": "Ualá",
+      "funding_currency": "ars",
+      "limit_reference": "No hay un límite confirmado. Las preguntas frecuentes de Ualá todavía dicen que no ofrece PIX.",
+      "gotchas": [
+        "No está confirmado: la prensa dice que Ualá paga con PIX desde diciembre de 2025, pero sus preguntas frecuentes todavía lo niegan.",
+        "No la cuentes como una de tus billeteras de respaldo hasta ver la opción PIX en tu app."
+      ],
+      "support_url": "https://www.uala.com.ar/preguntas-frecuentes",
+      "official_source_url": "https://www.uala.com.ar/preguntas-frecuentes",
+      "last_verified": "2026-12-24"
+    }
+  ]
+}
