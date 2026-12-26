@@ -105,7 +105,7 @@ a{color:inherit}
 
 .s{padding-top:80px}
 .s h2{font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.025em}
-.next{margin-top:80px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:28px 32px;border-radius:var(--r-lg);background:var(--gold-tint);border:0;box-shadow:none}
+.next{margin-top:80px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:28px 32px;border-radius:var(--r-lg);background:var(--gold-tint);border:1px solid var(--gold-tint-line);box-shadow:none}
 .next p{font-size:20px;font-weight:800;line-height:1.3}
 .go-btn{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 20px;border:0;border-radius:var(--r-sm);background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--gold-lip);transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-fast) linear}
 @media (hover:hover){.go-btn:hover{background:var(--gold-hover)}}
@@ -117,14 +117,14 @@ a{color:inherit}
 .blist li{position:relative;padding-left:22px;line-height:1.55}
 .blist li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--navy)}
 
-.badge{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:8px;background:var(--navy);color:var(--on-navy);border:0;box-shadow:none;font-size:15px;font-weight:800;line-height:1.3}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:8px;background:var(--navy);color:var(--on-navy);border:1px solid var(--navy);box-shadow:none;font-size:15px;font-weight:800;line-height:1.3}
 
 .irr{background:var(--white);border:0;border-radius:var(--r-lg);box-shadow:var(--shadow-console);padding:32px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 48px}
 .irr h2{margin-top:14px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .irr .big{margin-top:8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .irr-body p{font-size:17px;line-height:1.55}
 .irr-body p + p{margin-top:12px}
-.irr-do{padding:14px 18px;border-radius:var(--r-sm);background:var(--gold-tint);border:0;box-shadow:none}
+.irr-do{padding:14px 18px;border-radius:var(--r-sm);background:var(--gold-tint);border:1px solid var(--gold-tint-line);box-shadow:none}
 
 .scams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .scam{background:var(--white);border:1px solid var(--line);box-shadow:none;border-radius:var(--r-lg);padding:28px}
@@ -145,9 +145,14 @@ a{color:inherit}
 .sup a:active{background:var(--gold-press)}
 .sup a:focus-visible{outline-offset:-3px}
 .sup .nm{font-size:17px;font-weight:800;line-height:1.3}
-.sup .go{flex:none;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--em)}
+.sup .go{flex:none;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--navy)}
 .sup .note{padding:0 18px 14px;margin-top:-4px;font-size:15px;line-height:1.5;color:var(--muted)}
-.fake{margin-top:32px;max-width:760px;padding:24px 28px;border-radius:var(--r-lg);background:var(--gold-tint);border:0;box-shadow:none}
+.uala-note{margin-top:32px;max-width:760px;padding:24px 28px;border-radius:var(--r-lg);background:var(--white);border:1px solid var(--line);box-shadow:none}
+.uala-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.uala-head h3{font-size:20px;line-height:1.25;font-weight:800}
+.uala-note .go{display:inline-flex;align-items:center;min-height:var(--tap-min);font-size:15px;font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--navy)}
+.uala-note p{margin-top:6px;font-size:17px;line-height:1.55;color:var(--muted)}
+.fake{margin-top:32px;max-width:760px;padding:24px 28px;border-radius:var(--r-lg);background:var(--gold-tint);border:1px solid var(--gold-tint-line);box-shadow:none}
 .fake h3{font-size:19px;line-height:1.3;font-weight:800}
 .fake p{margin-top:6px;font-size:17px}
 .s .verif{margin-top:24px}
@@ -173,6 +178,7 @@ a{color:inherit}
   .scam{padding:20px}
   .scam h2{font-size:24px}
   .prob{grid-template-columns:minmax(0,1fr);padding:28px 0}
+  .uala-note{padding:20px}
   .fake{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -203,7 +209,7 @@ a{color:inherit}
   <section class="sub-hero" aria-labelledby="hero-title">
     <div class="wrap page">
       <h1 id="hero-title">Estafas y problemas con PIX en Brasil</h1>
-      <p class="lede"><strong>Un PIX confirmado no se puede deshacer.</strong> Antes de confirmar, mirá el monto en reales y el nombre del comercio. Y no le entregues tu celular a nadie.</p>
+      <p class="lede"><strong>Un PIX confirmado no se puede deshacer.</strong> Antes de confirmar, mirá el monto en reales y el nombre que aparece. Y no le entregues tu celular a nadie.</p>
     </div>
   </section>
 
@@ -245,7 +251,7 @@ a{color:inherit}
           <h3 class="lbl">Cómo evitarlo</h3>
           <ul class="blist">
             <li>Fijate que el QR no tenga un papel pegado encima.</li>
-            <li>Antes de confirmar, mirá el nombre que aparece. Tiene que ser el del comercio.</li>
+            <li><strong>¿Reconocés el nombre?</strong> Puede ser el del comercio, su razón social o el de la persona que te cobra. Si no lo reconocés, no confirmes: preguntá a nombre de quién sale el PIX. Si no coincide o te queda la duda, no pagues.</li>
           </ul>
         </section>
       </div>
@@ -271,7 +277,8 @@ a{color:inherit}
           <h3 class="lbl">Si el pago falló</h3>
           <ul class="blist">
             <li>Fijate en los movimientos de tu billetera si la plata salió o no.</li>
-            <li>Si no salió, probá de nuevo o usá tu otra billetera.</li>
+            <li>Si quedó pendiente o todavía no ves un estado final, esperá a que la billetera lo confirme. No vuelvas a pagar mientras esté pendiente.</li>
+            <li>Si la billetera lo marca como rechazado, ahí sí probá de nuevo o usá tu otra billetera.</li>
             <li>Si salió pero el comercio dice que no le llegó, no vuelvas a pagar. Guardá el comprobante y escribile a la ayuda de tu billetera.</li>
           </ul>
           <h3 class="lbl">Si pagaste dos veces</h3>
@@ -294,30 +301,36 @@ a{color:inherit}
         <div>
           <h3>Desde pesos</h3>
           <ul class="sup">
-            <li><a href="https://intercom.help/cocoscapital/es/articles/17711149-como-pago-con-pix-en-brasil-desde-cocos" target="_blank" rel="noopener"><span class="nm">Cocos</span><span class="go">Ayuda oficial<span class="sr-only"> de Cocos (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://help.belo.app/en/articles/8808912-particular-terms-and-conditions-paymets-with-pix" target="_blank" rel="noopener"><span class="nm">Belo</span><span class="go">Ayuda oficial<span class="sr-only"> de Belo (se abre en otra pestaña)</span></span></a></li>
+            <li><a href="https://intercom.help/cocoscapital/es/articles/17711149-como-pago-con-pix-en-brasil-desde-cocos" target="_blank" rel="noopener"><span class="nm">Cocos</span><span class="go">Ayuda oficial<span class="sr-only"> de Cocos (se abre en otra pestaña)</span></span></a></li>
+            <li><a href="https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix" target="_blank" rel="noopener"><span class="nm">Fiwind</span><span class="go">Ayuda oficial<span class="sr-only"> de Fiwind (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://help.lemon.me/es/articles/10317293-cuales-son-los-limites" target="_blank" rel="noopener"><span class="nm">Lemon</span><span class="go">Ayuda oficial<span class="sr-only"> de Lemon (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://www.mercadopago.com.ar/ayuda/cuanto-cuesta-pagar-pix_43581" target="_blank" rel="noopener"><span class="nm">Mercado Pago</span><span class="go">Ayuda oficial<span class="sr-only"> de Mercado Pago (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://www.prexcard.com.ar/centro-de-ayuda/pix-brasil/pago-pix/que-hago-si-mi-pago-fue-exitoso-pero-la-persona-del-comercio-no-lo-recibio" target="_blank" rel="noopener"><span class="nm">Prex</span><span class="go">Ayuda oficial<span class="sr-only"> de Prex (se abre en otra pestaña)</span></span></a></li>
-            <li><a href="https://help.fiwind.io/es/articles/9043646-paga-en-brasil-con-pix" target="_blank" rel="noopener"><span class="nm">Fiwind</span><span class="go">Ayuda oficial<span class="sr-only"> de Fiwind (se abre en otra pestaña)</span></span></a></li>
-            <li><a href="https://www.uala.com.ar/preguntas-frecuentes" target="_blank" rel="noopener"><span class="nm">Ualá</span><span class="go">Ayuda oficial<span class="sr-only"> de Ualá (se abre en otra pestaña)</span></span></a><p class="note">No está confirmado. La prensa dice que funciona, pero sus preguntas frecuentes todavía dicen que no. Revisá tu app antes de contar con ella.</p></li>
           </ul>
         </div>
         <div>
           <h3>Desde tus dólares</h3>
           <ul class="sup">
             <li><a href="https://www.arqfinance.com/es-AR/help/articles/paying-with-pix-from-an-account-outside-brazil" target="_blank" rel="noopener"><span class="nm">ARQ (ex DolarApp)</span><span class="go">Ayuda oficial<span class="sr-only"> de ARQ (se abre en otra pestaña)</span></span></a></li>
-            <li><a href="https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/" target="_blank" rel="noopener"><span class="nm">Global66</span><span class="go">Ayuda oficial<span class="sr-only"> de Global66 (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://www.binance.com/en/support/faq/detail/93ec47a8aac84cfe8d8fe9cbef214671" target="_blank" rel="noopener"><span class="nm">Binance</span><span class="go">Ayuda oficial<span class="sr-only"> de Binance (se abre en otra pestaña)</span></span></a></li>
+            <li><a href="https://www.global66.com/blog/pix-brasil-como-pagar-siendo-argentino/" target="_blank" rel="noopener"><span class="nm">Global66</span><span class="go">Ayuda oficial<span class="sr-only"> de Global66 (se abre en otra pestaña)</span></span></a></li>
           </ul>
         </div>
         <div>
           <h3>Bancos y MODO</h3>
           <ul class="sup">
-            <li><a href="https://www.modo.com.ar/ayuda/preguntas-frecuentes/Cu%C3%A1l-es-el-l%C3%ADmite-para-pagar-con-MODO-en-Brasil" target="_blank" rel="noopener"><span class="nm">MODO (bancos argentinos)</span><span class="go">Ayuda oficial<span class="sr-only"> de MODO (se abre en otra pestaña)</span></span></a></li>
             <li><a href="https://help.brubank.com/es/articles/11472118-que-moneda-se-usa-en-los-pagos-con-pix-necesito-reales" target="_blank" rel="noopener"><span class="nm">Brubank</span><span class="go">Ayuda oficial<span class="sr-only"> de Brubank (se abre en otra pestaña)</span></span></a></li>
+            <li><a href="https://www.modo.com.ar/ayuda/preguntas-frecuentes/Cu%C3%A1l-es-el-l%C3%ADmite-para-pagar-con-MODO-en-Brasil" target="_blank" rel="noopener"><span class="nm">MODO (bancos argentinos)</span><span class="go">Ayuda oficial<span class="sr-only"> de MODO (se abre en otra pestaña)</span></span></a></li>
           </ul>
         </div>
+      </div>
+      <div class="uala-note">
+        <div class="uala-head">
+          <h3>Ualá</h3>
+          <a class="go" href="https://www.uala.com.ar/preguntas-frecuentes" target="_blank" rel="noopener">Ayuda oficial<span class="sr-only"> de Ualá (se abre en otra pestaña)</span></a>
+        </div>
+        <p>No está confirmado. La prensa dice que funciona, pero sus preguntas frecuentes todavía dicen que no. Revisá tu app antes de contar con ella.</p>
       </div>
       <div class="fake">
         <h3>Cuidado con los mensajes falsos</h3>
