@@ -303,7 +303,7 @@ a{color:inherit}
     try { return JSON.parse(window.localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
   }
   function save(state) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {  }
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   function render() {
     var n = 0, state = {};
