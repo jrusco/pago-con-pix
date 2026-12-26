@@ -16,10 +16,10 @@ Open each HTML file directly in a browser. Route links use production paths. The
 | Page | Title | Meta description | Canonical |
 |---|---|---|---|
 | `/antes-de-viajar` | Antes de viajar a Brasil: checklist para pagar con PIX \| Pago con PIX | Checklist de 5 minutos antes de viajar a Brasil: instalá 2 billeteras, verificá tu identidad, revisá tus límites y resolvé los datos del celular. | `https://pagoconpix.com.ar/antes-de-viajar` |
-| `/en-la-caja` | Cómo pagar con PIX en la caja en Brasil, paso a paso \| Pago con PIX | Cómo pagar con PIX en un comercio de Brasil: QR en la pantalla, QR impreso, código copia e cola o clave PIX. Qué significa "CPF na nota?" y qué mirar antes de confirmar. | `https://pagoconpix.com.ar/en-la-caja` |
-| `/cuidado-estafas` | Estafas con PIX en Brasil y qué hacer si algo falla \| Pago con PIX | Cómo evitar el golpe da maquininha y los QR falsos en Brasil, qué hacer si se bloquea tu cuenta o un pago falla o se duplica, y por qué un PIX no se puede deshacer. | `https://pagoconpix.com.ar/cuidado-estafas` |
+| `/en-la-caja` | Cómo pagar con PIX en la caja en Brasil, paso a paso \| Pago con PIX | Cómo pagar con PIX en un comercio de Brasil: QR, copia e cola o clave PIX. Qué significa "CPF na nota?" y qué mirar antes de confirmar. | `https://pagoconpix.com.ar/en-la-caja` |
+| `/cuidado-estafas` | Estafas con PIX en Brasil y qué hacer si algo falla \| Pago con PIX | Cómo evitar el golpe da maquininha y los QR falsos en Brasil, qué hacer si se bloquea tu cuenta o un pago falla, y por qué un PIX no se puede deshacer. | `https://pagoconpix.com.ar/cuidado-estafas` |
 
-Each mockup also sets `og:type`, `og:url`, `og:title`, and `og:description`. `og:image` is left for #11, when subpage share cards exist.
+Meta descriptions are 145, 135, and 151 characters so Google does not truncate them. Each mockup also sets `og:type`, `og:url`, `og:title`, and `og:description`. `BaseLayout.astro` will add `/og-card.png`, `og:locale`, `og:site_name`, and Twitter card tags in #11.
 
 ## Shared shell
 
@@ -33,7 +33,7 @@ Each mockup also sets `og:type`, `og:url`, `og:title`, and `og:description`. `og
 
 ### `/antes-de-viajar`
 
-- H1: "Antes de viajar a Brasil".
+- H1: "Antes de viajar a Brasil: checklist para pagar con PIX".
 - Lede: "Dejá todo listo desde Argentina..." with the 5-minute promise.
 - Key block: white checklist panel with shadow only.
   - Header: "Tu checklist", "0 de 5 listos" counter, and a segmented progress track.
@@ -59,7 +59,7 @@ Each mockup also sets `og:type`, `og:url`, `og:title`, and `og:description`. `og
 
 ### `/cuidado-estafas`
 
-- H1: "Estafas y problemas con PIX".
+- H1: "Estafas y problemas con PIX en Brasil".
 - Lede: a confirmed PIX cannot be undone. Check amount and merchant, and never hand over your phone.
 - Key block: white "Importante" panel for "¿Se puede recuperar un PIX?".
   - Direct answer: "Casi nunca, y no por tu cuenta."
@@ -69,12 +69,13 @@ Each mockup also sets `og:type`, `og:url`, `og:title`, and `og:description`. `og
 - Troubleshooting rows: blocked account, failed or duplicate payment, and overpayment.
 - "Dónde pedir ayuda": all 12 wallets from `wallets.json`, grouped as on the homepage. Each row links to its `support_url` and opens in a new tab. Ualá carries its unconfirmed note.
 - "Cuidado con los mensajes falsos" callout and "Verificado: 24/12/2026".
+- Closing block: "¿Vas a pagar ahora?" with a gold button to `/en-la-caja`.
 
 ## Internal links
 
 - `/antes-de-viajar` links to `/#billeteras` and `/en-la-caja`.
 - `/en-la-caja` links to `/antes-de-viajar` and `/cuidado-estafas`.
-- `/cuidado-estafas` links to 12 official wallet support pages.
+- `/cuidado-estafas` links to 12 official wallet support pages and `/en-la-caja`.
 - The header and footer link to all three subpages and `/`.
 
 ## Copy deviations from `v1-copy.md`
@@ -109,5 +110,8 @@ All pass at 375×812 and 1440×900:
 - Render wallet support rows from `src/data/wallets.json`. Keep the Ualá note from its `gotchas`.
 - Drive the checklist fill from a data attribute or class list, not an inline `style` mutation, to match the homepage's CSP pattern. Example: `data-done="0..5"` plus CSS `transform: scaleX(...)` rules.
 - Keep the checklist usable without JavaScript. Checkboxes still toggle via CSS; only the counter and fill need JS.
-- Add `og:image` when #11 defines subpage share cards. The mockups have title, description, canonical, and text OG tags only.
+- Build on `BaseLayout.astro` so all three routes inherit `/og-card.png`, `og:locale`, `og:site_name`, and Twitter card tags. Confirm those tags render on every route.
+- Bundle the checklist script externally through Astro. Production CSP blocks inline scripts, inline styles, and Google Fonts.
+- Add `BreadcrumbList` JSON-LD on all three subpages.
+- Verify all three routes return HTTP 200 and `sitemap-0.xml` lists all four URLs.
 - Verify the final Astro pages with `npm run check`, `npm run build`, and `npm test`.
