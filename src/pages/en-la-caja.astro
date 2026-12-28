@@ -1,0 +1,72 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import '../styles/caja.css';
+---
+
+<SubpageLayout
+  title="Cómo pagar con PIX en la caja en Brasil, paso a paso | Pago con PIX"
+  description={'Cómo pagar con PIX en un comercio de Brasil: QR, copia e cola o clave PIX. Qué significa "CPF na nota?" y qué mirar antes de confirmar.'}
+  ogTitle="Cómo pagar con PIX en la caja, paso a paso"
+  ogDescription={'QR, copia e cola, claves PIX, "CPF na nota?" y el chequeo de 2 segundos antes de confirmar.'}
+  heading="Cómo pagar con PIX en la caja"
+>
+  <Fragment slot="lede"><strong>Antes de confirmar, mirá el monto en reales y el nombre que aparece.</strong></Fragment>
+
+  <div class="wrap">
+    <section class="key two" aria-labelledby="two-title">
+      <h2 id="two-title">Antes de confirmar, <span class="n2">2</span> segundos</h2>
+      <ol>
+        <li><span class="n" aria-hidden="true">1</span><div><h3>¿El monto en reales es el correcto?</h3><p>Cuidado con los ceros: <span class="mono">R$ 20</span> y <span class="mono">R$ 200</span> se parecen. Si no lo ves bien, pedí que te lo muestren.</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><h3>¿Reconocés el nombre?</h3><p>Puede ser el comercio, su razón social o quien te cobra. Si no lo reconocés, preguntá a nombre de quién sale. Con dudas, no pagues.</p></div></li>
+      </ol>
+      <p class="then">Recién ahí, confirmá. Y guardá el comprobante hasta ver que el pago salió bien.</p>
+    </section>
+  </div>
+
+  <section class="s" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title">¿Cómo te van a cobrar?</h2>
+      <ul class="ways">
+        <li><h3>QR en la pantalla o en la maquinita</h3><p>Es un QR que aparece en el momento, con el monto ya cargado. Escanealo con tu billetera, revisá el monto y confirmá.</p></li>
+        <li><h3>QR impreso</h3><p>Es un cartelito con un QR fijo, pegado en el mostrador o en la mesa. Escanealo y, si no trae el monto, escribilo vos. Fijate que el papel no esté pegado encima de otro QR.</p></li>
+        <li><h3>“<span lang="pt-BR">Copia e cola</span>”</h3><p>Es el mismo QR, pero en forma de código largo. Te lo pasan por mensaje o por la pantalla de una tienda online. Lo copiás y lo pegás en tu billetera, en la opción de PIX con código.</p></li>
+        <li><h3>Clave PIX</h3><p>En vez de QR, te dan un dato para transferir: el CPF o el CNPJ (los números de identificación de personas o empresas en Brasil), un teléfono, un email o una “clave aleatoria” (un código largo). Lo escribís en tu billetera. Antes de confirmar, hacé el chequeo de 2 segundos de arriba.</p></li>
+      </ul>
+      <div class="offline">
+        <h3>¿Sin internet en la caja?</h3>
+        <p>PIX no funciona sin internet. Pedí el Wi-Fi del local, acercate a un lugar con señal o pagá con tarjeta o efectivo. Por eso conviene tener resuelto el roaming o el chip virtual antes de viajar.</p>
+        <a class="tlink" href="/antes-de-viajar">Mirá el checklist</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="cpf-title">
+    <div class="wrap">
+      <div class="cpf">
+        <div>
+          <h2 id="cpf-title">Si te preguntan <span lang="pt-BR">“CPF na nota?”</span></h2>
+          <p class="say"><span class="say-k">Decí</span><b lang="pt-BR">“não, obrigado”</b><span class="say-sub">(no, gracias) y seguí.</span></p>
+        </div>
+        <p class="why">Te están preguntando si querés poner tu CPF, el número de identificación brasileño, en el ticket. <strong>No lo necesitás para pagar con PIX.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s words" aria-labelledby="words-title">
+    <div class="wrap">
+      <h2 id="words-title">Portugués de caja</h2>
+      <div class="table-card">
+        <table class="sum">
+          <thead><tr><th scope="col">Si ves o escuchás</th><th scope="col">Quiere decir</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span lang="pt-BR">QR Code</span><span class="pron">se dice “qué erre code”</span></th><td>El código QR</td></tr>
+            <tr><th scope="row"><span lang="pt-BR">Valor</span></th><td>El monto a pagar</td></tr>
+            <tr><th scope="row"><span lang="pt-BR">Copia e cola</span></th><td>El código para copiar y pegar</td></tr>
+            <tr><th scope="row"><span lang="pt-BR">Chave Pix</span></th><td>La clave PIX</td></tr>
+            <tr><th scope="row"><span lang="pt-BR">CPF na nota?</span></th><td>“¿Querés tu CPF en el ticket?”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</SubpageLayout>

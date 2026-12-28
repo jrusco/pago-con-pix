@@ -1,0 +1,18 @@
+---
+import type { Wallet } from '../lib/wallets';
+
+interface Props {
+  wallet: Wallet;
+  /** Shows the gotchas under the link, for a wallet whose support is unconfirmed. */
+  note?: boolean;
+}
+const { wallet, note = false } = Astro.props;
+---
+
+<li>
+  <a href={wallet.support_url} target="_blank" rel="noopener noreferrer" aria-label={`Ayuda oficial de ${wallet.name} (se abre en otra pestaña)`}>
+    <span class="nm">{wallet.name}</span>
+    <svg class="ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  {note && wallet.gotchas.map((gotcha) => <p class="note">{gotcha}</p>)}
+</li>

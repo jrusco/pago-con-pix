@@ -1,6 +1,9 @@
 ---
 import { GUIDES } from '../lib/guides';
+import { normalizePath } from '../lib/path';
 import Brand from './Brand.astro';
+
+const current = normalizePath(Astro.url.pathname);
 ---
 
 <footer class="site-foot">
@@ -13,7 +16,7 @@ import Brand from './Brand.astro';
       <nav class="foot-nav" aria-label="Guías del pie">
         <h2>Guías</h2>
         <ul>
-          {GUIDES.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+          {GUIDES.map(({ href, label }) => <li><a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a></li>)}
         </ul>
       </nav>
     </div>

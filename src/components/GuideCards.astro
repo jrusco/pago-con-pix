@@ -1,0 +1,16 @@
+---
+import { GUIDES } from '../lib/guides';
+import '../styles/guides.css';
+
+interface Props {
+  /** Current route. Its card is left out and the grid drops to 2 columns. */
+  current?: string;
+}
+const { current } = Astro.props;
+---
+
+<ul class:list={['guides', { 'two-up': current }]}>
+  {GUIDES.filter(({ href }) => href !== current).map(({ href, label, text }) => (
+    <li><a class="guide" href={href}><h3>{label}</h3><p>{text}</p><span class="go">Ver la guía</span></a></li>
+  ))}
+</ul>

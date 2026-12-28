@@ -6,6 +6,7 @@ import sansLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { normalizePath } from '../lib/path';
 
 interface Props {
   title: string;
@@ -17,9 +18,7 @@ interface Props {
 
 const { title, description, ogTitle = title, ogDescription = description, noindex = false } = Astro.props;
 
-// build.format "file" can expose ".html" in the pathname; public URLs never have it.
-const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '');
-const canonical = new URL(path || '/', Astro.site).href;
+const canonical = new URL(normalizePath(Astro.url.pathname), Astro.site).href;
 const ogImage = new URL('/og-card.png', Astro.site).href;
 const ogImageAlt = 'Pago con PIX';
 ---
