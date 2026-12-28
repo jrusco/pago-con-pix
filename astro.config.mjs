@@ -6,7 +6,8 @@ export default defineConfig({
   site: 'https://pagoconpix.com.ar',
   output: 'static',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // /aviso-legal is noindex, so it stays out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/aviso-legal\/?$/.test(page) })],
   build: { format: 'file', inlineStylesheets: 'never' },
   // The CSP blocks data: fonts and inline scripts, so never inline assets.
   vite: { build: { assetsInlineLimit: 0 } },

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import GuideCards from '../components/GuideCards.astro';
+import { GUIDES } from '../lib/guides';
 import { normalizePath } from '../lib/path';
 import '../styles/subpage.css';
 
@@ -10,9 +11,12 @@ interface Props {
   ogTitle: string;
   ogDescription: string;
   heading: string;
+  robots?: string;
 }
 const { heading, ...seo } = Astro.props;
-const current = normalizePath(Astro.url.pathname);
+const path = normalizePath(Astro.url.pathname);
+// A page outside the guides shows all 3 guide cards.
+const current = GUIDES.some(({ href }) => href === path) ? path : undefined;
 ---
 
 <BaseLayout {...seo}>

@@ -20,6 +20,13 @@ const current = normalizePath(Astro.url.pathname);
         </ul>
       </nav>
     </div>
-    <p class="foot-base">pagoconpix.com.ar</p>
+    <div class="foot-base">
+      <p>pagoconpix.com.ar</p>
+      <ul>
+        <li><a href="/aviso-legal" aria-current={current === '/aviso-legal' ? 'page' : undefined}>Aviso legal</a></li>
+        <li><a href="https://github.com/jrusco/pago-con-pix">Código en GitHub</a></li>
+        <li><a href="mailto:contacto@pagoconpix.com.ar">contacto@pagoconpix.com.ar</a></li>
+      </ul>
+    </div>
   </div>
 </footer>

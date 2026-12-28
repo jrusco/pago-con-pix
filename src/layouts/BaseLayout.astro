@@ -13,10 +13,11 @@ interface Props {
   description: string;
   ogTitle?: string;
   ogDescription?: string;
-  noindex?: boolean;
+  /** Value of the robots meta tag. Omitted: no tag. */
+  robots?: string;
 }
 
-const { title, description, ogTitle = title, ogDescription = description, noindex = false } = Astro.props;
+const { title, description, ogTitle = title, ogDescription = description, robots } = Astro.props;
 
 const canonical = new URL(normalizePath(Astro.url.pathname), Astro.site).href;
 const ogImage = new URL('/og-card.png', Astro.site).href;
@@ -30,7 +31,7 @@ const ogImageAlt = 'Pago con PIX';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#F8D36A" />
     <meta property="og:title" content={ogTitle} />

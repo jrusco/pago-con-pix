@@ -1,0 +1,72 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import '../styles/aviso.css';
+---
+
+<SubpageLayout
+  title="Aviso legal y privacidad | Pago con PIX"
+  description="Qué es Pago con PIX, qué datos se procesan, qué se guarda en tu celular, la licencia del código y cómo escribirnos."
+  ogTitle="Aviso legal y privacidad de Pago con PIX"
+  ogDescription="Guía independiente, sin cuentas ni cookies. Qué datos se procesan y cómo escribirnos."
+  heading="Aviso legal y privacidad"
+  robots="noindex, follow"
+>
+  <Fragment slot="lede"><strong>Esta es una guía gratis e independiente.</strong> Acá está lo que tenés que saber, sin vueltas.</Fragment>
+
+  <div class="wrap">
+    <section class="key sumup" aria-labelledby="sum-title">
+      <h2 id="sum-title">En resumen</h2>
+      <ul>
+        <li>No vendemos nada ni movemos tu plata.</li>
+        <li>No hay cuentas, formularios ni publicidad.</li>
+        <li>No usamos cookies.</li>
+        <li>Antes de pagar, confirmá los precios y límites en tu app.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="s">
+    <div class="wrap legal">
+      <section aria-labelledby="guia-title">
+        <h2 id="guia-title">Qué es este sitio</h2>
+        <p>Pago con PIX es una guía educativa para turistas argentinos que viajan a Brasil. No es un banco, una billetera ni un medio de pago.</p>
+        <p>No damos asesoramiento financiero, impositivo ni legal. Para tu caso, consultá con un profesional.</p>
+        <p>Las cotizaciones, comisiones, impuestos y límites son de referencia y cambian sin aviso. Fijate la fecha de verificación y confirmá en tu app. No podemos garantizar que todo esté al día.</p>
+        <p>Nada de este aviso limita los derechos que te da la Ley 24.240 de Defensa del Consumidor. Se aplican las leyes de la República Argentina.</p>
+      </section>
+
+      <section aria-labelledby="marcas-title">
+        <h2 id="marcas-title">Marcas y afiliación</h2>
+        <p>No tenemos relación, patrocinio ni aprobación del Banco Central de Brasil, creador de Pix. Tampoco de PIX ARGENTINA S.A.</p>
+        <p>Usamos “Pix” solo para explicar cómo funciona ese medio de pago. Los nombres de billeteras y bancos son marcas de sus dueños.</p>
+      </section>
+
+      <section aria-labelledby="priv-title">
+        <h2 id="priv-title">Tu privacidad</h2>
+        <p>Para usar el sitio no te pedimos nombre, DNI, email ni datos de pago. Lo que tocás en el ayudante de la portada no se envía ni se guarda.</p>
+        <ul>
+          <li><strong>Visitas:</strong> usamos Cloudflare Web Analytics, que mide visitas sin cookies.</li>
+          <li><strong>Registros técnicos:</strong> Cloudflare aloja el sitio. Como cualquier servidor, procesa datos de cada visita, como tu dirección IP y tu navegador, durante el tiempo que indican sus propias políticas. Lo explica su <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad</a>.</li>
+          <li><strong>Si nos escribís:</strong> recibimos tu email y tu mensaje, y los usamos para responderte. Los guardamos solo el tiempo necesario para responderte y después los borramos. Podés pedir que los borremos antes.</li>
+        </ul>
+        <p>La Ley 25.326 de Protección de Datos Personales te da derecho a ver, corregir y borrar tus datos. Escribinos para ejercerlo. La Agencia de Acceso a la Información Pública (AAIP) controla esa ley y recibe reclamos.</p>
+      </section>
+
+      <section aria-labelledby="disp-title">
+        <h2 id="disp-title">Qué se guarda en tu celular</h2>
+        <p>La lista de <a href="/antes-de-viajar">Antes de viajar</a> guarda qué casillas marcaste en tu navegador (<span lang="en">localStorage</span>). Ese dato nunca sale de tu dispositivo.</p>
+        <p>Para borrarlo, borrá los datos de este sitio en tu navegador. Como no usamos cookies, no vas a ver un cartel para aceptarlas.</p>
+      </section>
+
+      <section aria-labelledby="lic-title">
+        <h2 id="lic-title">Código abierto</h2>
+        <p>El código del sitio tiene licencia Apache 2.0. Podés verlo en el <a href="https://github.com/jrusco/pago-con-pix">repositorio de GitHub</a>. Las tipografías tienen su propia licencia abierta (SIL Open Font License).</p>
+      </section>
+
+      <section aria-labelledby="cont-title">
+        <h2 id="cont-title">Contacto</h2>
+        <p>Si ves un error o tenés una consulta, escribinos a <a href="mailto:contacto@pagoconpix.com.ar">contacto@pagoconpix.com.ar</a>.</p>
+      </section>
+    </div>
+  </div>
+</SubpageLayout>
