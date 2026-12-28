@@ -81,3 +81,18 @@ test('CSS loads only same-origin files that exist', () => {
     for (const [, url] of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) assertLocalFile(url, sheet);
   }
 });
+
+test('aviso-legal is noindex, follow and every page footer links it, GitHub and contact', () => {
+  assert.ok(pages.includes('aviso-legal.html'), 'aviso-legal built');
+  assert.equal(meta(read('aviso-legal.html'), 'robots'), 'noindex, follow');
+  assert.equal(meta(read('404.html'), 'robots'), 'noindex');
+  for (const page of pages) {
+    const html = read(page);
+    if (page !== 'aviso-legal.html' && page !== '404.html') assert.equal(meta(html, 'robots'), undefined, page + ' robots');
+    for (const href of ['/aviso-legal', 'https://github.com/jrusco/pago-con-pix', 'mailto:contacto@pagoconpix.com.ar']) {
+      assert.ok(html.includes('href="' + href + '"'), page + ' footer link ' + href);
+    }
+  }
+  const locs = [...read('sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+  assert.deepEqual(locs, [SITE + '/', SITE + '/antes-de-viajar', SITE + '/cuidado-estafas', SITE + '/en-la-caja'].sort());
+});

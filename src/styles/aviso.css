@@ -1,0 +1,14 @@
+/* /aviso-legal: summary key card, then plain text sections. */
+.sumup{padding:var(--pad-card);background:var(--white);border:0;border-radius:var(--r-lg);box-shadow:var(--shadow-console)}
+.sumup h2,.legal h2{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.sumup ul,.legal ul{display:grid;gap:8px;margin-top:16px;max-width:66ch}
+.sumup li,.legal li{position:relative;padding-left:22px;line-height:1.55}
+.sumup li::before,.legal li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--navy)}
+.legal section{padding:32px 0;border-top:1px solid var(--line)}
+.legal section:first-child{padding-top:0;border-top:0}
+.legal p{margin-top:12px;max-width:66ch}
+.legal a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (max-width:640px){
+  .sumup{border-radius:18px}
+  .sumup h2,.legal h2{font-size:21px}
+}
