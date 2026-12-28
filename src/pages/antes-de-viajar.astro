@@ -1,0 +1,76 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import '../styles/antes.css';
+---
+
+<SubpageLayout
+  title="Antes de viajar a Brasil: checklist para pagar con PIX | Pago con PIX"
+  description="Checklist de 5 minutos antes de viajar a Brasil: instalá 2 billeteras, verificá tu identidad, revisá tus límites y resolvé los datos del celular."
+  ogTitle="Antes de viajar a Brasil: checklist de 5 minutos"
+  ogDescription="2 billeteras, identidad verificada, límites revisados y datos en el celular. Listo para pagar con PIX."
+  heading="Checklist de PIX antes de viajar"
+>
+  <Fragment slot="lede"><strong>Dejá todo listo desde Argentina:</strong> 4 pasos, 5 minutos.</Fragment>
+
+  <div class="wrap">
+    <section class="key ck" id="checklist" aria-labelledby="ck-title">
+      <div class="ck-main">
+        <h2 id="ck-title">Tu checklist</h2>
+        <ul class="ck-list">
+          <li>
+            <label class="ck-row" for="ck-billeteras">
+              <input class="ck-in" type="checkbox" id="ck-billeteras" data-ck="billeteras">
+              <span class="ck-box" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ck-text"><span class="ck-t">Instalá 2 billeteras que paguen con PIX</span><span class="ck-d">Si una falla justo cuando estás pagando, usás la otra. Elegilas de la lista de billeteras.</span></span>
+              <span class="ck-done" aria-hidden="true">Listo</span>
+            </label>
+            <p class="ck-more"><a class="tlink" href="/#billeteras">Ver la lista de billeteras</a></p>
+          </li>
+          <li>
+            <label class="ck-row" for="ck-identidad">
+              <input class="ck-in" type="checkbox" id="ck-identidad" data-ck="identidad">
+              <span class="ck-box" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ck-text"><span class="ck-t">Verificá tu identidad antes de salir</span><span class="ck-d">Algunas billeteras te piden confirmar quién sos cuando ya estás en Brasil, y ahí puede ser difícil resolverlo. Hacelo ahora, con tiempo.</span></span>
+              <span class="ck-done" aria-hidden="true">Listo</span>
+            </label>
+          </li>
+          <li>
+            <label class="ck-row" for="ck-limite">
+              <input class="ck-in" type="checkbox" id="ck-limite" data-ck="limite">
+              <span class="ck-box" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ck-text"><span class="ck-t">Mirá tu límite diario en cada app</span><span class="ck-d">Cada billetera te da un límite distinto, y algunas cuentas nuevas arrancan bajo. Si vas a pagar un hotel o una excursión, fijate que te alcance. Si no, preguntá en la app cómo ampliarlo.</span></span>
+              <span class="ck-done" aria-hidden="true">Listo</span>
+            </label>
+          </li>
+          <li>
+            <label class="ck-row" for="ck-internet">
+              <input class="ck-in" type="checkbox" id="ck-internet" data-ck="internet">
+              <span class="ck-box" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ck-text"><span class="ck-t">Resolvé el internet del celular</span><span class="ck-d">PIX necesita internet. Activá el roaming de tu compañía o conseguí un chip virtual (eSIM) para Brasil. Y descargá las apps antes de viajar.</span></span>
+              <span class="ck-done" aria-hidden="true">Listo</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ck-side">
+        <div class="ck-status" data-prog hidden>
+          <p class="ck-count" aria-live="polite"><span class="ck-num"><span data-count>0</span> de 4</span> <span>listos</span></p>
+          <span class="ck-track" aria-hidden="true"><span class="ck-fill"></span></span>
+        </div>
+        <div class="ck-opt">
+          <p class="ck-k">Opcional, no cuenta en la lista</p>
+          <p class="ck-note">Si vas a pagar con tarjeta y tus dólares, avisale a tu banco que no descuente el resumen solo desde pesos (eso se llama <em lang="en">stop debit</em>).</p>
+        </div>
+        <div class="ck-next">
+          <p class="ck-next-t">¿Ya estás en Brasil?</p>
+          <a class="btn-navy" href="/en-la-caja">Mirá cómo pagar en la caja</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SubpageLayout>
+
+<script>
+  import '../scripts/checklist-client';
+</script>

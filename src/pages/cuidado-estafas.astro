@@ -1,0 +1,136 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import WalletHelp from '../components/WalletHelp.astro';
+import data from '../data/wallets.json';
+import { formatDate } from '../lib/format';
+import { helpDirectory, parseWalletFile } from '../lib/wallets';
+import '../styles/estafas.css';
+
+const { meta, wallets } = parseWalletFile(data);
+const { ars, usd, bank, unconfirmed } = helpDirectory(wallets);
+const columns = [
+  [
+    { title: 'Desde pesos', list: ars, note: false },
+    ...unconfirmed.map((wallet) => ({ title: wallet.name, list: [wallet], note: true })),
+  ],
+  [
+    { title: 'Desde tus dólares', list: usd, note: false },
+    { title: 'Bancos y MODO', list: bank, note: false },
+  ],
+];
+---
+
+<SubpageLayout
+  title="Estafas con PIX en Brasil y qué hacer si algo falla | Pago con PIX"
+  description="Cómo evitar el golpe da maquininha y los QR falsos en Brasil, qué hacer si se bloquea tu cuenta o un pago falla, y por qué un PIX no se puede deshacer."
+  ogTitle="Estafas con PIX en Brasil y qué hacer si algo falla"
+  ogDescription="Golpe da maquininha, QR cambiados, cuentas bloqueadas, pagos fallidos y la verdad sobre devolver un PIX."
+  heading="Estafas y problemas con PIX"
+>
+  <Fragment slot="lede"><strong>Un PIX confirmado no se puede deshacer.</strong> Nunca le des tu celular a nadie.</Fragment>
+
+  <div class="wrap">
+    <section class="key irr" aria-labelledby="irr-title">
+      <div>
+        <h2 id="irr-title">¿Se puede recuperar un PIX?</h2>
+        <p class="big">Casi nunca, y no por tu cuenta.</p>
+      </div>
+      <div class="irr-body">
+        <p>En Brasil existe un pedido de devolución para casos de estafa, pero solo lo puede iniciar un banco o una billetera que forme parte de PIX allá. <strong>Si pagaste desde una billetera argentina, no podés iniciarlo vos.</strong></p>
+        <p>Ese pedido tampoco cubre errores propios, como pagar de más o mandarle a la persona equivocada.</p>
+        <p class="irr-do"><strong>Qué hacer:</strong> guardá el comprobante, hablá con el comercio si el problema es con él, y escribile a la ayuda oficial de tu billetera lo antes posible.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" aria-labelledby="scams-title">
+    <div class="wrap">
+      <h2 id="scams-title">Las 2 estafas más comunes</h2>
+      <div class="scams">
+        <article class="scam" aria-labelledby="sc1-title">
+          <h3 id="sc1-title">El <span lang="pt-BR">“golpe da maquininha”</span></h3>
+          <h4 class="lbl">Qué es</h4>
+          <p>Alguien te cobra de más cambiando el monto en la maquinita o en tu celular. Por ejemplo, en vez de <span class="mono">R$ 20</span> te cobran <span class="mono">R$ 20.000</span>.</p>
+          <h4 class="lbl">Cómo evitarlo</h4>
+          <ul class="blist">
+            <li>No le des tu celular a nadie. El pago lo hacés vos.</li>
+            <li>Mirá el monto en reales en tu pantalla antes de confirmar.</li>
+            <li>Si no ves bien el monto, pedí que te lo muestren. No confirmes a ciegas.</li>
+          </ul>
+        </article>
+        <article class="scam" aria-labelledby="sc2-title">
+          <h3 id="sc2-title">QR pegado encima de otro</h3>
+          <h4 class="lbl">Qué es</h4>
+          <p>Alguien pega un QR falso arriba del QR verdadero, y tu pago va a otra cuenta.</p>
+          <h4 class="lbl">Cómo evitarlo</h4>
+          <ul class="blist">
+            <li>Fijate que el QR no tenga un papel pegado encima.</li>
+            <li><strong>¿Reconocés el nombre?</strong> Puede ser el del comercio, su razón social o el de la persona que te cobra. Si no lo reconocés, no confirmes: preguntá a nombre de quién sale el PIX. Si no coincide o te queda la duda, no pagues.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="prob-title">
+    <div class="wrap">
+      <h2 id="prob-title">Si algo sale mal</h2>
+      <div class="probs">
+        <article class="prob" aria-labelledby="p1-title">
+          <h3 id="p1-title">Se bloqueó tu cuenta</h3>
+          <div>
+            <h4 class="lbl">Qué hacer</h4>
+            <ul class="blist">
+              <li>Usá tu segunda billetera mientras tanto.</li>
+              <li>Entrá a la ayuda oficial de tu billetera (links abajo) y seguí los pasos para verificar tu identidad.</li>
+              <li>Para la próxima: verificá tu identidad antes de salir de Argentina.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="prob" aria-labelledby="p2-title">
+          <h3 id="p2-title">El pago falló o se cobró dos veces</h3>
+          <div>
+            <h4 class="lbl">Si el pago falló</h4>
+            <ul class="blist">
+              <li>Fijate en los movimientos de tu billetera si la plata salió o no.</li>
+              <li>Si quedó pendiente o todavía no ves un estado final, esperá a que la billetera lo confirme. No vuelvas a pagar mientras esté pendiente.</li>
+              <li>Si la billetera lo marca como rechazado, ahí sí probá de nuevo o usá tu otra billetera.</li>
+              <li>Si salió pero el comercio dice que no le llegó, no vuelvas a pagar. Guardá el comprobante y escribile a la ayuda de tu billetera.</li>
+            </ul>
+            <h4 class="lbl">Si pagaste dos veces</h4>
+            <ul class="blist">
+              <li>Guardá los dos comprobantes.</li>
+              <li>Pedile al comercio que te devuelva uno. Si no quiere, escribile a la ayuda de tu billetera con los comprobantes.</li>
+            </ul>
+            <h4 class="lbl">Si pagaste de más por error</h4>
+            <ul class="blist">
+              <li>Pedile la devolución al comercio y guardá el comprobante.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="ayuda" aria-labelledby="help-title">
+    <div class="wrap">
+      <h2 id="help-title">Dónde pedir ayuda</h2>
+      <p class="s-intro">Cada billetera tiene su propia ayuda. Buscá la tuya y escribiles desde ahí, nunca desde links que te manden por mensaje. Instalá billeteras solo desde la tienda oficial.</p>
+      <div class="help-groups">
+        {columns.map((groups) => (
+          <div class="help-col">
+            {groups.map(({ title, list, note }) => (
+              <div>
+                <h3>{title}</h3>
+                <ul class="sup">
+                  {list.map((wallet) => <WalletHelp wallet={wallet} note={note} />)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="verif">Verificado: <span class="mono">{formatDate(meta.last_verified)}</span></p>
+    </div>
+  </section>
+</SubpageLayout>

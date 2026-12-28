@@ -1,0 +1,57 @@
+/* Page styles from design/subpages/en-la-caja.html. */
+/* ---------- 2-second check (navy key card) ---------- */
+.two{padding:var(--pad-card);background:var(--navy);color:var(--on-navy);border:0;border-radius:var(--r-lg);box-shadow:var(--shadow-verdict)}
+.two h2{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.two h2 .n2{font-family:var(--font-sans);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}
+.two ol{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.two li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:first baseline}
+.two .n{font-family:var(--font-sans);font-size:48px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--gold)}
+.two h3{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.015em}
+.two li p{margin-top:8px;font-size:18px;line-height:1.5;color:var(--on-navy-body)}
+.two li p .mono{color:var(--on-navy);font-weight:600}
+.two .then{margin-top:24px;padding-top:16px;border-top:1px solid var(--on-navy-line);font-size:18px;font-weight:600;color:var(--on-navy)}
+
+/* ---------- Ways to pay ---------- */
+.ways{margin-top:24px}
+.ways li{display:block;padding:24px 0;border-top:1px solid var(--line)}
+.ways h3,.offline h3{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.015em}
+.ways p,.offline p{margin-top:8px;max-width:var(--measure)}
+.offline{padding-top:24px;border-top:1px solid var(--line)}
+.offline .tlink{margin-top:4px}
+
+/* ---------- CPF callout ---------- */
+.cpf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:start;padding:var(--pad-card);border-radius:var(--r-lg);background:var(--gold-tint);border:1px solid var(--gold-tint-line);box-shadow:none}
+.cpf h2{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.say{display:block;margin-top:16px}
+.say-k,.say-sub{display:block;font-size:18px;font-weight:700}
+.say b{display:block;margin:4px 0;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.cpf .why{max-width:var(--measure);font-size:18px}
+
+/* ---------- Portuguese table ---------- */
+.pron{display:block;font-size:15px;font-weight:600;color:var(--muted)}
+
+.words .table-card{max-width:760px}
+.words .sum tbody th{width:40%}
+
+/* ---------- Breakpoints ---------- */
+@media (max-width:640px){
+  .s > .wrap > h2{font-size:30px}
+  .two{border-radius:18px}
+  .two h2{font-size:21px}
+  .two ol{grid-template-columns:minmax(0,1fr);margin-top:16px;gap:16px}
+  .two li{column-gap:14px}
+  .two .n{font-size:40px}
+  .two h3{font-size:21px}
+  .two li p,.two .then{font-size:16px}
+  .two .then{margin-top:16px;padding-top:12px}
+  .ways li{padding:20px 0}
+  .ways h3,.offline h3{font-size:21px}
+  .offline{padding-top:20px}
+  .cpf{grid-template-columns:minmax(0,1fr)}
+  .cpf h2{font-size:21px}
+  .say-k,.say-sub,.cpf .why{font-size:16px}
+  .say b{font-size:32px}
+}
+@media (max-width:640px){
+  .words .sum tbody th{width:45%}
+}

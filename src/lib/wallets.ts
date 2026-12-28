@@ -98,3 +98,20 @@ export function parseWalletFile(data: unknown): WalletFile {
   if (errors.length > 0) throw new Error(`Invalid wallet data:\n${errors.join('\n')}`);
   return data as unknown as WalletFile;
 }
+
+/** Support is unconfirmed, so this wallet is listed apart, with its status note. */
+const UNCONFIRMED_WALLET = 'Ualá';
+
+/** Wallets for the help directory: alphabetical per currency, so none looks ranked. */
+export function helpDirectory(wallets: Wallet[]) {
+  const group = (currency: FundingCurrency) =>
+    wallets
+      .filter((w) => w.funding_currency === currency && w.name !== UNCONFIRMED_WALLET)
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  return {
+    ars: group('ars'),
+    usd: group('usd'),
+    bank: group('bank'),
+    unconfirmed: wallets.filter((w) => w.name === UNCONFIRMED_WALLET),
+  };
+}

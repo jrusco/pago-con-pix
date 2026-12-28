@@ -92,7 +92,7 @@ Light mode only. The main use case is a tourist at a register in bright sun. A g
   /* Layout */
   --container: 1200px;      /* console max 1136px */
   --gutter: 32px;           /* 16px at <= 640px */
-  --measure: 70ch;
+  --measure: 34em;
 }
 @media (max-width: 640px) {
   :root { --key-h: 54px; --gutter: 16px; --text-body: 16px; }

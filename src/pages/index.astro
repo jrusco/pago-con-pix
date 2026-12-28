@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Figures from '../components/Figures.astro';
+import GuideCards from '../components/GuideCards.astro';
 import Helper from '../components/Helper.astro';
 import data from '../data/wallets.json';
 import { formatDate } from '../lib/format';
@@ -33,24 +34,6 @@ const groups: { currency: FundingCurrency; title: string; intro: string }[] = [
 // Alphabetical order, so no wallet looks ranked.
 const inGroup = (currency: FundingCurrency) =>
   listed.filter((w) => w.funding_currency === currency).sort((a, b) => a.name.localeCompare(b.name, 'es'));
-
-const guides = [
-  {
-    href: '/antes-de-viajar',
-    title: 'Antes de viajar',
-    text: 'Checklist de 5 minutos: apps, identidad, límites y datos.',
-  },
-  {
-    href: '/en-la-caja',
-    title: 'En la caja',
-    text: 'QR, copia e cola, palabras en portugués y qué chequear.',
-  },
-  {
-    href: '/cuidado-estafas',
-    title: 'Estafas y problemas',
-    text: 'Estafas comunes, cuentas bloqueadas y por qué PIX no se deshace.',
-  },
-];
 ---
 
 <BaseLayout
@@ -137,11 +120,7 @@ const guides = [
   <section class="sec" id="segui" aria-labelledby="segui-title">
     <div class="wrap">
       <div class="sec-head"><h2 id="segui-title">Seguí por acá</h2></div>
-      <ul class="guides">
-        {guides.map(({ href, title, text }) => (
-          <li><a class="guide" href={href}><h3>{title}</h3><p>{text}</p><span class="go">Ver la guía</span></a></li>
-        ))}
-      </ul>
+      <GuideCards />
     </div>
   </section>
 </BaseLayout>
