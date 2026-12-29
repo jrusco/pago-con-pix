@@ -1,0 +1,88 @@
+name: Drift watcher
+
+on:
+  schedule:
+    - cron: '17 11 * * 1' # weekly check
+    - cron: '17 11 * * 4' # keeps the baseline cache alive (evicted after 7 idle days)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issue instead of creating it
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - .github/workflows/drift-watcher.yml
+      - scripts/drift-watcher/**
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    if: github.event_name != 'pull_request' && github.event.schedule != '17 11 * * 4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: drift-watcher
+    env:
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache/restore@v4
+        with:
+          path: .drift-state/state.json
+          key: drift-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: drift-baseline-
+      - run: node scripts/drift-watcher/run.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@v4
+        if: env.DRY_RUN != '1'
+        with:
+          path: .drift-state/state.json
+          key: drift-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+
+  keep-baseline:
+    if: github.event.schedule == '17 11 * * 4'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: .drift-state/state.json
+          key: drift-baseline-keep
+          restore-keys: drift-baseline-
+
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+    env:
+      DRY_RUN: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Simulated drift (offline)
+        run: node scripts/drift-watcher/run.mjs
+        env:
+          DRIFT_FIXTURES: tests/fixtures/drift
+      - uses: actions/cache/restore@v4
+        with:
+          path: .drift-state/state.json
+          key: drift-baseline-preview
+          restore-keys: drift-baseline-
+      - name: Live dry run
+        run: node scripts/drift-watcher/run.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
