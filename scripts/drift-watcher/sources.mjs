@@ -44,7 +44,8 @@ const REGISTRY = [
   s('nacion-indice', 'https://www.bna.com.ar/Home/InformacionAlUsuarioFinanciero', 'comisiones'),
   pdf('nacion-tarifas', 'https://www.bna.com.ar/Downloads/ComisionesYCargosConsumo.pdf'),
   s('nacion-tarjeta-usd', 'https://www.bna.com.ar/Personas/TarjetasDeCredito/PreguntasFrecuentes', 'stop debit'),
-  s('macro-pix', 'https://www.macro.com.ar/operacionessimples/modo', MODO_PAGE),
+  // Serves a JavaScript challenge page without a browser: checked by hand (README, Manual checks).
+  s('macro-pix', 'https://www.macro.com.ar/operacionessimples/modo', MODO_PAGE, { knownUnreadable: true }),
   s('cuentadni-ayuda', 'https://www.bancoprovincia.com.ar/cuentadni/contenidos/cdniIndividuosFaq', 'cuenta\\s*dni'),
   pdf('cuentadni-terminos', 'https://www.bancoprovincia.com.ar/CDN/Get/tyc_pagos_internacionales'),
   s('santafe-pix', 'https://www.bancosantafe.com.ar/personas/beneficios/modo-pix', 'pix', { ignore: PETERSEN_FOOTER }),

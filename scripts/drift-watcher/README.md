@@ -64,6 +64,12 @@ A source that fails 4 weekly runs in a row goes into one `watcher-health` issue.
 
 Change the limits in `lib.mjs`. Change the source list in `sources.mjs`.
 
+## Manual checks
+
+These sources are marked `knownUnreadable` in `sources.mjs`. They are still fetched and logged, but never count toward watcher health or drift issues. Check them by hand:
+
+- `macro-pix` (https://www.macro.com.ar/operacionessimples/modo): the site serves a JavaScript challenge page instead of content.
+
 ## Not watched
 
 Check these by hand:
