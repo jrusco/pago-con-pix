@@ -9,6 +9,9 @@ export default defineConfig({
   // /aviso-legal is noindex, so it stays out of the sitemap.
   integrations: [sitemap({ filter: (page) => !/\/aviso-legal\/?$/.test(page) })],
   build: { format: 'file', inlineStylesheets: 'never' },
+  // Keep HTML-aware whitespace handling. The 'jsx' mode can join words across lines.
+  compressHTML: true,
   // The CSP blocks data: fonts and inline scripts, so never inline assets.
-  vite: { build: { assetsInlineLimit: 0 } },
+  // Keep the CSS syntax Astro 5 emitted, so older Safari and Chrome still match the breakpoints.
+  vite: { build: { assetsInlineLimit: 0, cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'] } },
 });

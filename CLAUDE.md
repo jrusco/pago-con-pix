@@ -17,7 +17,7 @@ Read `design/tokens.md` and `design/bias-list.md`.
 
 ## Commands
 
-Use Node 22.18 or later.
+Use Node 22.23.4 or later. CI and Cloudflare use Node 24.
 
 - `npm ci`: install.
 - `npm run check`: validate wallet data and types.
