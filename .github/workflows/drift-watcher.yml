@@ -3,7 +3,7 @@ name: Drift watcher
 on:
   schedule:
     - cron: '17 11 * * 1' # weekly check
-    - cron: '17 11 * * 4' # keeps the baseline cache alive (evicted after 7 idle days)
+    - cron: '17 11 * * 4' # keeps the baseline cache and this schedule alive
   workflow_dispatch:
     inputs:
       dry_run:
@@ -50,14 +50,30 @@ jobs:
           key: drift-baseline-${{ github.run_id }}-${{ github.run_attempt }}
 
   keep-baseline:
-    if: github.event.schedule == '17 11 * * 4'
+    if: github.event.schedule == '17 11 * * 4' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     steps:
       - uses: actions/cache/restore@v4
         with:
           path: .drift-state/state.json
           key: drift-baseline-keep
           restore-keys: drift-baseline-
+      # Enabling a still-active workflow resets GitHub's 60-day inactivity timer.
+      - name: Keep the schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: repos/${{ github.repository }}/actions/workflows/drift-watcher.yml
+        run: |
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/$WORKFLOW/enable")
+          if [ "$status" != 204 ]; then
+            echo "::error::Keepalive failed: HTTP $status"
+            exit 1
+          fi
+          gh api "$WORKFLOW" --jq .state
 
   preview:
     if: github.event_name == 'pull_request'

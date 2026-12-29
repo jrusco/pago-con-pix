@@ -8,6 +8,7 @@ Run from the repository root with Node 22 or later.
 
 - Tests: `node --test tests/drift-watcher.test.mjs`
 - Simulated drift, offline: `DRIFT_FIXTURES=tests/fixtures/drift node scripts/drift-watcher/run.mjs`
+- Simulated health issue, offline: `DRIFT_FIXTURES=tests/fixtures/drift-health node scripts/drift-watcher/run.mjs`
 - Live dry run: `DRY_RUN=1 node scripts/drift-watcher/run.mjs`
 
 A dry run creates no issue, comment, or baseline. A fixture run is always a dry run.
@@ -20,7 +21,28 @@ The baseline lives in the GitHub Actions cache.
 - Reading a previous run's artifact needs an extra `actions: read` permission.
 - GitHub evicts caches that nothing reads for 7 days. A Thursday job reads the cache between weekly checks.
 - A run without a baseline seeds one, emits a `::warning::` and opens no issue. Changes made during the gap go unnoticed.
-- GitHub disables scheduled workflows after 60 days without repository activity. Enable the workflow again in the Actions tab.
+
+## Keepalive
+
+GitHub disables scheduled workflows in public repositories after 60 days without repository activity.
+
+- Every Thursday, the `keep-baseline` job calls the "enable workflow" API on `drift-watcher.yml`.
+- This resets the 60-day timer while the workflow is still active. A manual run does the same.
+- A disabled workflow cannot run, so it cannot enable itself. The weekly call prevents that state.
+- If GitHub disables the workflow anyway, enable it in the Actions tab.
+- The job fails if the API does not answer 204.
+- It uses `GITHUB_TOKEN` with `actions: write`. It needs no new secret and makes no commit.
+
+## Watcher health
+
+A source that fails 4 weekly runs in a row goes into one `watcher-health` issue.
+
+- The issue lists each source's ID, URL, failure reason and number of failed runs.
+- The watcher comments again only when a source joins, leaves or changes its reason.
+- When all sources recover, it comments once. Close the issue by hand.
+- Only scheduled runs count failures. Manual and dry runs do not add to the counters.
+- Any successful read resets the counter.
+- Manual runs never write health reports. Dry runs print them.
 
 ## Alert rules
 

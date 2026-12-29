@@ -1,0 +1,4 @@
+[
+  { "id": "demo", "url": "https://example.com/pix", "type": "html", "expect": ["pix"] },
+  { "id": "blocked-demo", "url": "https://example.com/blocked", "type": "html", "expect": ["pix"] }
+]

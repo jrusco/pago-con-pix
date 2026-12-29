@@ -2,8 +2,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
-import { emptyState, evaluate, renderIssue } from './lib.mjs';
-import { githubClient, publish } from './publish.mjs';
+import { emptyState, evaluate, renderHealth, renderIssue } from './lib.mjs';
+import { githubClient, publish, publishHealth } from './publish.mjs';
 import { buildSources } from './sources.mjs';
 
 const RATES_URL = 'https://dolarapi.com/v1/dolares';
@@ -42,14 +42,18 @@ async function fetchRates(fetchImpl) {
 
 function readFixtures(dir) {
   const sources = readJson(`${dir}/sources.json`);
+  // Optional: { id: { error, failures } } simulates sources that keep failing.
+  const failing = existsSync(`${dir}/failing.json`) ? readJson(`${dir}/failing.json`) : {};
   const load = (name) => ({
     results: sources.map(({ id }) => {
       const path = `${dir}/${name}/${id}.html`;
-      return existsSync(path) ? { id, status: 200, body: readFileSync(path) } : { id, error: 'no fixture' };
+      if (existsSync(path)) return { id, status: 200, body: readFileSync(path) };
+      return { id, error: failing[id]?.error ?? 'no fixture' };
     }),
     rates: readJson(`${dir}/${name}/dolares.json`),
   });
   const state = evaluate({ state: emptyState(), sources, ...load('before') }).state;
+  for (const [id, { failures }] of Object.entries(failing)) state.sources[id] = { ...state.sources[id], failures };
   return { sources, state, ...load('after') };
 }
 
@@ -65,9 +69,14 @@ export function loadState(path, log) {
   return emptyState();
 }
 
+const isDryRun = (env) => Boolean(env.DRIFT_FIXTURES) || env.DRY_RUN === '1';
+// Only scheduled runs are weekly runs. Manual and dry runs do not count failures.
+export const countsRun = (env) => env.GITHUB_EVENT_NAME === 'schedule' && !isDryRun(env);
+
 export async function run({ env = process.env, log = console.log, fetchImpl = fetch } = {}) {
   const fixtures = env.DRIFT_FIXTURES;
-  const dryRun = Boolean(fixtures) || env.DRY_RUN === '1';
+  const dryRun = isDryRun(env);
+  const count = countsRun(env);
   const statePath = env.DRIFT_STATE ?? '.drift-state/state.json';
   if (!dryRun && !(env.GITHUB_TOKEN && env.GITHUB_REPOSITORY)) {
     throw new Error('GITHUB_TOKEN and GITHUB_REPOSITORY are required. Use DRY_RUN=1 to preview.');
@@ -84,7 +93,7 @@ export async function run({ env = process.env, log = console.log, fetchImpl = fe
       rates: await fetchRates(fetchImpl),
     };
   }
-  const report = evaluate(input);
+  const report = evaluate({ ...input, count });
 
   const summary = [
     `Sources: ${input.sources.length}. Changed: ${report.changed.length}. Failed: ${report.failed.length}. New baseline: ${report.seeded}.`,
@@ -94,15 +103,17 @@ export async function run({ env = process.env, log = console.log, fetchImpl = fe
   log(summary);
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `\`\`\`\n${summary}\n\`\`\`\n`);
 
+  const client =
+    !fixtures && env.GITHUB_TOKEN && env.GITHUB_REPOSITORY
+      ? githubClient({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPOSITORY, fetchImpl })
+      : null;
   if (report.drift) {
-    const client =
-      !fixtures && env.GITHUB_TOKEN && env.GITHUB_REPOSITORY
-        ? githubClient({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPOSITORY, fetchImpl })
-        : null;
     await publish(client, renderIssue(report), { dryRun, log });
   } else {
     log('No drift.');
   }
+  // Manual runs never write health reports. Dry runs print them.
+  if (count || dryRun) await publishHealth(client, renderHealth(report.failed), { dryRun, log });
 
   // Saved only after publishing works, so a GitHub API failure is retried next run.
   if (!dryRun) {

@@ -9,10 +9,11 @@ import {
   evaluate,
   extract,
   normalize,
+  renderHealth,
   renderIssue,
 } from '../scripts/drift-watcher/lib.mjs';
-import { publish } from '../scripts/drift-watcher/publish.mjs';
-import { loadState, run } from '../scripts/drift-watcher/run.mjs';
+import { publish, publishHealth } from '../scripts/drift-watcher/publish.mjs';
+import { countsRun, loadState, run } from '../scripts/drift-watcher/run.mjs';
 import { buildSources } from '../scripts/drift-watcher/sources.mjs';
 
 const fixtures = fileURLToPath(new URL('./fixtures/drift', import.meta.url));
@@ -391,4 +392,141 @@ test('warns when it has to reseed the baseline', () => {
   const out = [];
   assert.deepEqual(loadState(`${fixtures}/missing.json`, (line) => out.push(line)), emptyState());
   assert.match(out[0], /^::warning::No usable baseline/);
+});
+
+const failRuns = (runs, state = seeded(), count = true) => {
+  let out;
+  for (let i = 0; i < runs; i++) {
+    out = evaluate({ state, sources: [source], results: [{ id: 'demo', error: 'HTTP 403' }], rates: null, count });
+    state = out.state;
+  }
+  return out;
+};
+const unhealthy = (id, error = 'HTTP 403', failures = 4) => ({ id, url: `https://example.com/${id}`, error, failures });
+
+// Keeps what it is told to write, so a second run sees the first one's issue.
+const healthClient = (issues = []) => {
+  const calls = [];
+  const comments = [];
+  return {
+    calls,
+    listOpenIssues: async (label) => (label === 'watcher-health' ? issues : []),
+    listComments: async () => comments,
+    ensureLabel: async (label) => calls.push(['label', label]),
+    createIssue: async ({ body }, label) => {
+      calls.push(['create', label]);
+      issues.push({ number: 9, body });
+    },
+    createComment: async (number, body) => {
+      calls.push(['comment', number]);
+      comments.push({ body });
+    },
+  };
+};
+const report = (client, failed, log = () => {}, dryRun = false) =>
+  publishHealth(client, renderHealth(failed), { dryRun, log });
+
+test('4 scheduled failures in a row are unhealthy, 3 are not', () => {
+  assert.equal(renderHealth(failRuns(3).failed), null);
+  assert.match(renderHealth(failRuns(4).failed).body, /demo/);
+});
+
+test('uncounted runs leave the failure counter alone', () => {
+  const three = failRuns(3).state;
+  assert.equal(failRuns(5, three, false).state.sources.demo.failures, 3);
+});
+
+test('a success resets the counter, also on an uncounted run', () => {
+  const out = evaluate({ state: failRuns(4).state, sources: [source], results: [ok(before)], rates: null, count: false });
+  assert.equal(out.state.sources.demo.failures, 0);
+});
+
+test('only real scheduled runs are counted', () => {
+  assert.equal(countsRun({ GITHUB_EVENT_NAME: 'schedule' }), true);
+  assert.equal(countsRun({ GITHUB_EVENT_NAME: 'workflow_dispatch' }), false);
+  assert.equal(countsRun({ GITHUB_EVENT_NAME: 'schedule', DRY_RUN: '1' }), false);
+  assert.equal(countsRun({ GITHUB_EVENT_NAME: 'schedule', DRIFT_FIXTURES: 'x' }), false);
+  assert.equal(countsRun({}), false);
+});
+
+test('renders the health issue text', () => {
+  const { title, body } = renderHealth([unhealthy('demo', 'HTTP 403', 5), unhealthy('young', 'HTTP 500', 3)]);
+  assert.equal(title, 'Watcher health: 1 source needs a manual check');
+  assert.match(body, /check .* by hand/i);
+  assert.match(body, /- demo: https:\/\/example\.com\/demo\n  - Reason: HTTP 403\n  - Failed runs in a row: 5/);
+  assert.doesNotMatch(body, /young/);
+  assert.match(body, /<!-- health:[0-9a-f]{16} -->$/);
+});
+
+test('opens one health issue, then stays quiet while the set is unchanged', async () => {
+  const client = healthClient();
+  await report(client, [unhealthy('a')]);
+  await report(client, [unhealthy('a', 'HTTP 403', 5)]);
+  assert.deepEqual(client.calls, [['label', 'watcher-health'], ['create', 'watcher-health']]);
+});
+
+test('comments on the open health issue when the set or a reason changes', async () => {
+  const client = healthClient([{ number: 9, body: 'old' }]);
+  const a = unhealthy('a');
+  await report(client, [a]);
+  await report(client, [a, unhealthy('b')]);
+  await report(client, [a]); // back to an earlier set is still a change
+  await report(client, [unhealthy('a', 'HTTP 500')]);
+  assert.deepEqual(client.calls, Array(4).fill(['comment', 9]));
+});
+
+test('reports recovery once and never opens an issue for it', async () => {
+  const none = healthClient();
+  await report(none, []);
+  assert.deepEqual(none.calls, []);
+
+  const client = healthClient([{ number: 9, body: renderHealth([unhealthy('a')]).body }]);
+  await report(client, []);
+  await report(client, []);
+  assert.deepEqual(client.calls, [['comment', 9]]);
+});
+
+test('health and drift dedupe are separate', async () => {
+  const health = renderHealth([unhealthy('a')]);
+  const client = healthClient([{ number: 9, body: `<!-- drift:${health.fingerprint} -->` }]);
+  await publishHealth(client, health, { dryRun: false, log: () => {} });
+  assert.deepEqual(client.calls, [['comment', 9]]);
+
+  const drifting = fakeClient([{ number: 7, body: '<!-- health:abc -->' }]);
+  await publish(drifting, issue, { dryRun: false, log: () => {} });
+  assert.deepEqual(drifting.calls, [['comment', 7]]);
+});
+
+test('a health dry run prints the text and writes nothing', async () => {
+  for (const [issues, action] of [[[], /WOULD create/], [[{ number: 9, body: 'old' }], /WOULD comment on #9/]]) {
+    const client = healthClient(issues);
+    const out = [];
+    await report(client, [unhealthy('a')], (line) => out.push(line), true);
+    assert.deepEqual(client.calls, []);
+    assert.match(out.join('\n'), action);
+    assert.match(out.join('\n'), /Watcher health/);
+  }
+});
+
+test('the health fixture prints the health issue offline, without drift', async () => {
+  const out = [];
+  await run({
+    env: { DRIFT_FIXTURES: fileURLToPath(new URL('./fixtures/drift-health', import.meta.url)) },
+    log: (line) => out.push(line),
+    fetchImpl: () => assert.fail('network used'),
+  });
+  const text = out.join('\n');
+  assert.match(text, /No drift\./);
+  assert.match(text, /Title: Watcher health: 1 source needs a manual check/);
+  assert.match(text, /Reason: HTTP 403\n  - Failed runs in a row: 4/);
+});
+
+test('only the keepalive job may write to Actions, and never on pull requests', () => {
+  const yml = readFileSync(new URL('../.github/workflows/drift-watcher.yml', import.meta.url), 'utf8');
+  assert.equal(yml.match(/actions: write/g).length, 1);
+  const job = yml.slice(yml.indexOf('  keep-baseline:'), yml.indexOf('  preview:'));
+  assert.match(job, /if: github\.event\.schedule == '17 11 \* \* 4' \|\| github\.event_name == 'workflow_dispatch'/);
+  assert.match(job, /actions: write/);
+  assert.match(job, /drift-watcher\.yml/);
+  assert.match(job, /!= 204/);
 });

@@ -6,6 +6,7 @@ export const GAP_ALERT_AT = 2.5; // "near or below 2%"
 export const GAP_REARM_ABOVE = 3; // avoids repeat alerts when the gap hovers at the limit
 export const GAP_JUMP_PP = 3; // percentage points between two runs
 export const PERSISTENT_AFTER = 3; // consecutive failed runs
+export const HEALTH_AFTER = 4; // consecutive failed weekly runs before a watcher-health issue
 const MIN_TEXT = 100;
 const MAX_STORED_TEXT = 100_000;
 const MAX_BODY = 60_000; // GitHub rejects more than 65,536 characters
@@ -202,7 +203,8 @@ function evaluateGap(previous, value) {
 }
 
 // results: [{ id, status, body }] or [{ id, error }]. rates: DolarAPI rows, or null on failure.
-export function evaluate({ state, sources, results, rates }) {
+// count: false leaves failure counters as they are. A success always resets them.
+export function evaluate({ state, sources, results, rates, count = true }) {
   const next = emptyState();
   const changed = [];
   const failed = [];
@@ -229,7 +231,7 @@ export function evaluate({ state, sources, results, rates }) {
       }
       next.sources[source.id] = { url: source.url, hash, text: kept, failures: 0 };
     } catch (error) {
-      const failures = (old?.failures ?? 0) + 1;
+      const failures = (old?.failures ?? 0) + (count ? 1 : 0);
       next.sources[source.id] = { ...old, url: source.url, failures };
       failed.push({ id: source.id, url: source.url, error: error.message, failures });
     }
@@ -246,6 +248,19 @@ export function evaluate({ state, sources, results, rates }) {
     gapReasons: reasons,
     drift: changed.length > 0 || reasons.length > 0,
   };
+}
+
+// Returns null when no source is unhealthy. The fingerprint covers IDs and reasons, not run counts.
+export function renderHealth(failed) {
+  const stuck = failed.filter((f) => f.failures >= HEALTH_AFTER).sort((a, b) => a.id.localeCompare(b.id));
+  if (!stuck.length) return null;
+  const fingerprint = sha(JSON.stringify(stuck.map((f) => [f.id, f.error]))).slice(0, 16);
+  const lines = [`These sources failed ${HEALTH_AFTER} or more weekly runs in a row. Please check them by hand.`, ''];
+  for (const item of stuck) {
+    lines.push(`- ${item.id}: ${item.url}`, `  - Reason: ${item.error}`, `  - Failed runs in a row: ${item.failures}`);
+  }
+  const title = `Watcher health: ${stuck.length} source${stuck.length > 1 ? 's need' : ' needs'} a manual check`;
+  return { title, body: `${lines.join('\n')}\n\n<!-- health:${fingerprint} -->`, fingerprint };
 }
 
 // Cuts at a line end and closes an open code fence.
