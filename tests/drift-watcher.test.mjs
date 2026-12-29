@@ -13,7 +13,7 @@ import {
   renderIssue,
 } from '../scripts/drift-watcher/lib.mjs';
 import { publish, publishHealth } from '../scripts/drift-watcher/publish.mjs';
-import { countsRun, loadState, run } from '../scripts/drift-watcher/run.mjs';
+import { countsRun, fetchAll, fetchRates, loadState, run, warningLine } from '../scripts/drift-watcher/run.mjs';
 import { buildSources } from '../scripts/drift-watcher/sources.mjs';
 
 const fixtures = fileURLToPath(new URL('./fixtures/drift', import.meta.url));
@@ -529,4 +529,75 @@ test('only the keepalive job may write to Actions, and never on pull requests', 
   assert.match(job, /actions: write/);
   assert.match(job, /drift-watcher\.yml/);
   assert.match(job, /!= 204/);
+});
+
+test('sources and rates are fetched with browser-like headers', async () => {
+  const seen = [];
+  const fetchImpl = async (_url, { headers }) => {
+    seen.push(headers);
+    return new Response('[]', { headers: { 'content-type': 'application/json' } });
+  };
+  const [result] = await fetchAll([source], fetchImpl);
+  await fetchRates(fetchImpl);
+  assert.equal(result.contentType, 'application/json');
+  assert.equal(seen.length, 2);
+  for (const headers of seen) {
+    assert.deepEqual(Object.keys(headers), ['user-agent', 'accept', 'accept-language']);
+    assert.match(headers['user-agent'], /^Mozilla\/5\.0 \(X11; Linux x86_64\).* Chrome\/\d+\.0\.0\.0 Safari/);
+    assert.equal(headers['accept-language'], 'es-AR,es;q=0.9,en;q=0.8');
+  }
+});
+
+const BLOCK_PAGE = `<html><head><style>p { color: red }</style><script>var x = 1;</script></head>
+<body><h1>Access   denied</h1>\n<p>Write to someone@example.com ##[error] \`\`\`</p>${'<p>pix blocked</p>'.repeat(100)}</body></html>`;
+const failedWith = (extra) =>
+  evaluate({
+    state: emptyState(),
+    sources: [{ ...source, ...extra }],
+    results: [{ id: 'demo', status: 200, contentType: 'text/html', body: Buffer.from(BLOCK_PAGE) }],
+    rates: null,
+  }).failed[0];
+
+test('a content failure logs type, size and a sanitized one-line snippet', () => {
+  const line = warningLine(failedWith({ type: 'json' }));
+  assert.ok(!line.includes('\n'));
+  assert.match(line, /^WARNING demo: 200 without expected content \(1 in a row\) \| content-type: text\/html, \d+ bytes, starts: "Access denied Write to \[email\] # \[error\] '''/);
+  assert.doesNotMatch(line, /someone@|color|var x|<|##\[/);
+  assert.ok(/starts: "(.*)"$/.exec(line)[1].length <= 120);
+});
+
+test('a source that restricts reproduction logs no snippet', () => {
+  assert.match(failedWith({ type: 'json', noExcerpt: true }).detail, /^content-type: text\/html, \d+ bytes$/);
+});
+
+test('BCB sources reject an HTML block page with status 200', () => {
+  for (const id of ['br-pix', 'br-efx', 'br-nuevas', 'br-med', 'br-marca']) {
+    const failure = failedWith({ ...byId(id), id: 'demo' });
+    assert.equal(failure?.error, '200 without expected content', id);
+  }
+});
+
+test('br-marca fails when no text can be read from the PDF', () => {
+  const marca = byId('br-marca');
+  assert.throws(() => extract(marca, pdfFile('0 0 m')), /expected content/);
+  assert.ok(extract(marca, pdfFile('BT (Marca Pix) Tj ET')).hash);
+});
+
+test('a text or version change in a BCB normativo is detected', () => {
+  const normativo = (versao, prazo) =>
+    Buffer.from(JSON.stringify({ conteudo: [{ Titulo: 'Resolução BCB 1', VersaoNormativo: versao, Texto: `<p>O prazo do Pix é de ${prazo} dias.</p>` }] }));
+  const bcb = { ...byId('br-pix'), id: 'demo' };
+  const state = step(emptyState(), normativo(1, 80), 6, [bcb]).state;
+  assert.equal(step(state, normativo(1, 80), 6, [bcb]).drift, false);
+  assert.equal(step(state, normativo(2, 80), 6, [bcb]).changed.length, 1);
+  const text = step(state, normativo(1, 90), 6, [bcb]);
+  assert.match(text.changed[0].added.join('\n'), /90 dias/);
+});
+
+test('a known-unreadable source is logged but left out of issues', () => {
+  const failure = failedWith({ type: 'json', knownUnreadable: true });
+  assert.match(warningLine(failure), /\[known unreadable\]/);
+  const failed = [{ ...failure, failures: 10 }];
+  assert.equal(renderHealth(failed), null);
+  assert.doesNotMatch(renderIssue({ changed: [], failed, gapValue: 6, gapReasons: ['x'] }).body, /Not readable|demo/);
 });

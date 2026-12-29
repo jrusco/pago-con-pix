@@ -7,10 +7,16 @@ import { githubClient, publish, publishHealth } from './publish.mjs';
 import { buildSources } from './sources.mjs';
 
 const RATES_URL = 'https://dolarapi.com/v1/dolares';
+// Some sites answer 403 to a non-browser User-Agent.
+const HEADERS = {
+  'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,application/pdf;q=0.8,*/*;q=0.7',
+  'accept-language': 'es-AR,es;q=0.9,en;q=0.8',
+};
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 // Sequential, with a pause between requests to the same site.
-async function fetchAll(sources, fetchImpl) {
+export async function fetchAll(sources, fetchImpl) {
   const lastHit = new Map();
   const results = [];
   for (const { id, url } of sources) {
@@ -19,10 +25,11 @@ async function fetchAll(sources, fetchImpl) {
     await sleep(Math.max(0, (lastHit.get(host) ?? -gap) + gap - performance.now()));
     try {
       const response = await fetchImpl(url, {
-        headers: { 'user-agent': 'drift-watcher/1.0 (weekly documentation check)' },
+        headers: HEADERS,
         signal: AbortSignal.timeout(30_000),
       });
-      results.push({ id, status: response.status, body: Buffer.from(await response.arrayBuffer()) });
+      const body = Buffer.from(await response.arrayBuffer());
+      results.push({ id, status: response.status, contentType: response.headers.get('content-type'), body });
     } catch (error) {
       results.push({ id, error: error.cause?.code ?? error.name });
     }
@@ -31,9 +38,9 @@ async function fetchAll(sources, fetchImpl) {
   return results;
 }
 
-async function fetchRates(fetchImpl) {
+export async function fetchRates(fetchImpl) {
   try {
-    const response = await fetchImpl(RATES_URL, { signal: AbortSignal.timeout(30_000) });
+    const response = await fetchImpl(RATES_URL, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
     return response.ok ? await response.json() : null;
   } catch {
     return null;
@@ -56,6 +63,10 @@ function readFixtures(dir) {
   for (const [id, { failures }] of Object.entries(failing)) state.sources[id] = { ...state.sources[id], failures };
   return { sources, state, ...load('after') };
 }
+
+// One line per failed source. `detail` stays in the run log and never goes into an issue.
+export const warningLine = ({ id, error, failures, detail, knownUnreadable }) =>
+  `WARNING ${id}: ${error} (${failures} in a row)${knownUnreadable ? ' [known unreadable]' : ''}${detail ? ` | ${detail}` : ''}`;
 
 export function loadState(path, log) {
   let reason = 'unknown format';
@@ -98,7 +109,7 @@ export async function run({ env = process.env, log = console.log, fetchImpl = fe
   const summary = [
     `Sources: ${input.sources.length}. Changed: ${report.changed.length}. Failed: ${report.failed.length}. New baseline: ${report.seeded}.`,
     `CCL–official gap: ${report.gapValue === null ? 'not available' : `${report.gapValue}%`}`,
-    ...report.failed.map((f) => `WARNING ${f.id}: ${f.error} (${f.failures} in a row)`),
+    ...report.failed.map(warningLine),
   ].join('\n');
   log(summary);
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `\`\`\`\n${summary}\n\`\`\`\n`);

@@ -10,6 +10,7 @@ export const HEALTH_AFTER = 4; // consecutive failed weekly runs before a watche
 const MIN_TEXT = 100;
 const MAX_STORED_TEXT = 100_000;
 const MAX_BODY = 60_000; // GitHub rejects more than 65,536 characters
+const NO_CONTENT = '200 without expected content';
 
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -145,10 +146,11 @@ function comparable(source, buffer) {
 // Returns the comparable form of a 200 response, or throws if it lacks the expected content.
 export function extract(source, body) {
   const fail = () => {
-    throw new Error('200 without expected content');
+    throw new Error(NO_CONTENT);
   };
   const buffer = Buffer.from(body);
   if (source.type === 'pdf') {
+    if (source.requireText && !pdfText(buffer)) fail();
     const hash = pdfHash(buffer);
     return hash ? { hash, text: '' } : fail();
   }
@@ -167,6 +169,26 @@ export function extract(source, body) {
   return { hash: sha(hashed.join('\n')), text: lines.join('\n') };
 }
 
+const maskEmails = (text) => text.replace(/\S+@\S+\.\S+/g, '[email]');
+
+// One log line that shows what came back, for example a block page.
+function describeResponse(source, { contentType, body }) {
+  const buffer = Buffer.from(body);
+  const info = `content-type: ${String(contentType ?? 'none').replace(/\s+/g, ' ').slice(0, 80)}, ${buffer.length} bytes`;
+  // noExcerpt: the site restricts reproduction.
+  if (source.noExcerpt) return info;
+  const text = buffer
+    .toString('utf8', 0, 20_000)
+    .replace(/<(script|style)\b[\s\S]*?(<\/\1\s*>|$)/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[\s\p{C}]+/gu, ' ')
+    // Keeps the runner from reading page text as a log command.
+    .replace(/##\[/g, '# [')
+    .replace(/`/g, "'")
+    .trim();
+  return `${info}, starts: "${maskEmails(text).slice(0, 120)}"`;
+}
+
 const excerpt = (from, to) => {
   const seen = new Set(from.split('\n'));
   return (
@@ -174,7 +196,7 @@ const excerpt = (from, to) => {
       // Of the link targets, only documents help a human reader.
       .filter((line) => line && !seen.has(line) && (!line.startsWith('link: ') || /\.pdf\b/i.test(line)))
       .slice(0, 3)
-      .map((line) => line.replace(/`/g, "'").replace(/\S+@\S+\.\S+/g, '[email]').slice(0, 160))
+      .map((line) => maskEmails(line.replace(/`/g, "'")).slice(0, 160))
   );
 };
 
@@ -233,7 +255,14 @@ export function evaluate({ state, sources, results, rates, count = true }) {
     } catch (error) {
       const failures = (old?.failures ?? 0) + (count ? 1 : 0);
       next.sources[source.id] = { ...old, url: source.url, failures };
-      failed.push({ id: source.id, url: source.url, error: error.message, failures });
+      failed.push({
+        id: source.id,
+        url: source.url,
+        error: error.message,
+        failures,
+        ...(source.knownUnreadable && { knownUnreadable: true }),
+        ...(error.message === NO_CONTENT && { detail: describeResponse(source, result) }),
+      });
     }
   }
   const value = rates ? computeGap(rates) : null;
@@ -252,7 +281,7 @@ export function evaluate({ state, sources, results, rates, count = true }) {
 
 // Returns null when no source is unhealthy. The fingerprint covers IDs and reasons, not run counts.
 export function renderHealth(failed) {
-  const stuck = failed.filter((f) => f.failures >= HEALTH_AFTER).sort((a, b) => a.id.localeCompare(b.id));
+  const stuck = failed.filter((f) => !f.knownUnreadable && f.failures >= HEALTH_AFTER).sort((a, b) => a.id.localeCompare(b.id));
   if (!stuck.length) return null;
   const fingerprint = sha(JSON.stringify(stuck.map((f) => [f.id, f.error]))).slice(0, 16);
   const lines = [`These sources failed ${HEALTH_AFTER} or more weekly runs in a row. Please check them by hand.`, ''];
@@ -292,7 +321,7 @@ export function renderIssue({ changed, failed, gapValue, gapReasons }) {
       if (diff.length) lines.push('  ```diff', ...diff.map((l) => `  ${l}`), '  ```');
     }
   }
-  const stuck = failed.filter((f) => f.failures >= PERSISTENT_AFTER);
+  const stuck = failed.filter((f) => !f.knownUnreadable && f.failures >= PERSISTENT_AFTER);
   if (stuck.length) {
     lines.push('', '### Not readable (check by hand)');
     for (const item of stuck) {

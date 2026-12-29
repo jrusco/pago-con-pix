@@ -1,5 +1,7 @@
 // Registry: docs/market-research.md sections 13.3 and 13.4. Rate sources (13.2) are not watched.
 // `expect`: every pattern must match the visible text, or the read counts as failed.
+// `requireText`: a PDF without extractable text counts as failed.
+// `knownUnreadable`: still fetched and logged, but left out of health and drift issues.
 import { createHash } from 'node:crypto';
 
 // Sites whose terms restrict reproduction: no excerpt.
@@ -12,7 +14,7 @@ const s = (id, url, expect = 'pix', extra = {}) => ({
   ...(PRIVATE_HOSTS.some((pattern) => pattern.test(new URL(url).hostname)) && { noExcerpt: true }),
   ...extra,
 });
-const pdf = (id, url) => s(id, url, '', { type: 'pdf' });
+const pdf = (id, url, extra = {}) => s(id, url, '', { type: 'pdf', ...extra });
 const json = (id, url, expect) => s(id, url, expect, { type: 'json' });
 
 // A page about paying with MODO, not a "modo mantenimiento" notice.
@@ -98,7 +100,7 @@ const REGISTRY = [
   json('br-pix', `${BCB}/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=1`, 'VersaoNormativo'),
   json('br-efx', `${BCB}/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=277`, 'VersaoNormativo'),
   pdf('br-med', `${BCB}/content/estabilidadefinanceira/pix/Guia_MED.pdf`),
-  pdf('br-marca', `${BCB}/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf`),
+  pdf('br-marca', `${BCB}/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf`, { requireText: true }),
   pdf('br-iof', 'https://www2.camara.leg.br/legin/fed/decret/2007/decreto-6306-14-dezembro-2007-566561-normaatualizada-pe.pdf'),
   json('br-nuevas', `${BCB}/api/search/app/normativos/buscanormativos?querytext=ContentType:normativo%20AND%20contentSource:normativos%20AND%20Pix&rowlimit=30&startrow=0&sortlist=Data1OWSDATE:descending`, 'pix'),
 ];

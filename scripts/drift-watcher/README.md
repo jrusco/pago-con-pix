@@ -53,6 +53,8 @@ A source that fails 4 weekly runs in a row goes into one `watcher-health` issue.
 - A source can list `ignore` patterns for live values, such as a currency converter.
 - A normalization change needs a new state `version`. The next run then reseeds the baseline.
 - PDFs compare their extracted text. A PDF without readable text compares file bytes, minus metadata.
+- `br-marca` is the exception: without readable text, it counts as failed.
+- A "200 without expected content" warning in the run log shows the content type, size and first characters. Sources that restrict reproduction show no text.
 - Spreadsheets (`xlsx`) compare cell text. A sheet without data rows counts as failed.
 - `ciudad-pix` compares the `window.contenido` object inside the page.
 - Issue text stays under 60,000 characters.
