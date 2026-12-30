@@ -5,15 +5,23 @@ const helper = document.getElementById('helper')!;
 const one = <T extends HTMLElement = HTMLElement>(selector: string) => helper.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...helper.querySelectorAll<T>(selector)];
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state = initialState;
 let pending: number | undefined;
+
+function enter(el: HTMLElement) {
+  if (prefersReducedMotion()) return;
+  el.classList.add('is-entering');
+  void el.offsetWidth;
+  el.classList.remove('is-entering');
+}
 
 function render(moveFocus: boolean) {
   const { total, done, label } = progress(state);
   const question = currentQuestion(state);
   const result = outcome(state);
   const asked: QuestionId[] = path(state.answers);
+  const wasDone = helper.dataset.state === 'done';
 
   helper.dataset.state = done ? 'done' : 'ask';
   one('[data-counter]').textContent = label;
@@ -48,8 +56,12 @@ function render(moveFocus: boolean) {
   if (result) {
     one(`[data-outcome="${result}"] .v-title`).focus({ preventScroll: true });
     reveal(result);
+    enter(one(`[data-outcome="${result}"]`));
+    enter(one('[data-summary]'));
   } else {
     one(`[data-q="${question}"] h3`).focus({ preventScroll: true });
+    enter(one(`[data-q="${question}"]`));
+    if (wasDone) enter(one('[data-wait]'));
   }
 }
 
@@ -59,7 +71,7 @@ function reveal(result: number) {
   const anchor = block.querySelector('.v-fig') ?? block.querySelector('.v-title')!;
   const top = one('[data-verdict]').getBoundingClientRect().top;
   if (top < 0 || anchor.getBoundingClientRect().bottom > window.innerHeight - 16) {
-    window.scrollTo({ top: window.scrollY + top - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: window.scrollY + top - 16, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 }
 
@@ -77,7 +89,7 @@ for (const button of all('button[data-v]')) {
         state = next;
         render(true);
       },
-      reduceMotion ? 0 : 170,
+      prefersReducedMotion() ? 0 : 170,
     );
   });
 }

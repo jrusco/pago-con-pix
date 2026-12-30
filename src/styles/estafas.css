@@ -38,8 +38,8 @@
 .help-groups h3{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
 .sup{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:none;overflow:hidden}
 .sup li + li{border-top:1px solid var(--line)}
-.sup a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 20px;color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;transition:background-color var(--dur-fast) linear}
-@media (hover:hover){.sup a:hover{text-decoration-thickness:3px;background:var(--gold-wash)}}
+.sup a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 20px;color:var(--navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;transition:background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.sup a:hover{text-decoration-thickness:3px;background:var(--gold-wash)}}
 .sup a:active{background:var(--gold-press)}
 .sup a:focus-visible{outline-offset:-3px}
 .sup .nm{font-size:18px;font-weight:700;line-height:1.3}
